@@ -14,7 +14,7 @@ Never edit `Ununu.xcodeproj` by hand: change `app/project.yml` and run `xcodegen
 
 To see onboarding again, run the app with the launch argument `-resetOnboarding YES` (Xcode: Product > Scheme > Edit Scheme > Run > Arguments). It clears `onboardingCompleted`, `scanWithoutFullDiskAccess` and `onboardingStep`.
 
-For a signed build on your own Mac, open the generated project, choose your team under Signing & Capabilities and build. The generated project is not committed, so your team never ends up in the repository. Release builds are signed and notarized by the maintainers.
+For a signed build on your own Mac, open the generated project, choose your team under Signing & Capabilities and build. The generated project is not committed, so your team never ends up in the repository. Release builds are signed by the maintainers (see Release builds).
 
 ### Tests
 
@@ -50,6 +50,26 @@ Between the rule check and the app, CI also checks `rules/rules.json` against `r
 Tests that need this Mac's real state carry `.tags(.system), .unlessSystemSkipped`: they run real tools (`git`, `hdiutil`, `tail`, `/bin/sleep`, `/bin/echo`) or read the live process list, open files, volumes and snapshots. `swift test` cannot filter by tag, so `.unlessSystemSkipped` leaves a test out when `UNUNU_SKIP_SYSTEM_TESTS` is `1`; the tag lets an Xcode test plan leave the same tests out. A new system test gets both. The app tests have no system tests.
 
 Before a pull request, also run the system tests on your Mac: run the same commands without the variable (`unset UNUNU_SKIP_SYSTEM_TESTS`, or open a new shell). A system test that is skipped says why in the test output.
+
+### Release builds
+
+Releases are signed with Vissor's own certificate, "Vissor Ununu Signing". macOS keeps Full Disk Access for an app by its signature, so every release is signed with the same certificate, and people keep Full Disk Access when they update. Contributors don't need the certificate: Debug builds sign ad hoc and CI does not sign at all.
+
+The maintainers build a release with:
+
+```sh
+scripts/build-release.sh 1.0.0 1
+```
+
+The version and build number are optional; without them the script uses `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` from `app/project.yml`. It generates the project, builds the Release configuration into `release/Ununu.app` (not committed), checks the signature with `codesign --verify --deep --strict` and prints the designated requirement. Without the certificate in the keychain it stops and says so.
+
+Then they pack it into a disk image:
+
+```sh
+scripts/build-dmg.sh
+```
+
+It takes the app (default `release/Ununu.app`) and writes `release/Ununu-<version>.dmg`, with the version from the app's Info.plist. It needs [create-dmg](https://github.com/create-dmg/create-dmg) (`brew install create-dmg`). The window shows the background from `design/dmg/` (`background.png` and `background@2x.png`, combined into one Retina-aware image) with Ununu on the left and an Applications link on the right. The disk image is signed with the same certificate, and the script prints its size and SHA-256 checksum. create-dmg arranges the window through Finder, so macOS may ask once whether your terminal may control Finder.
 
 ### Generated files
 

@@ -70,13 +70,14 @@ No analytics, no crash reporting service in v1. If crash reports are wanted late
 
 ## Signing and release
 
-1. Apple Developer Program membership (pending the maintainer's decision; required for a DMG that opens without warnings).
-2. Developer ID Application certificate, hardened runtime on.
-3. Archive, export, `xcrun notarytool submit --wait`, `xcrun stapler staple`.
-4. DMG built with `hdiutil` (or `create-dmg` for a styled background designed by the maintainer), signed and notarized as well.
-5. Upload DMG to ununu.app downloads, update `appcast.xml`.
+Today, without an Apple Developer Program membership:
 
-A `scripts/release.sh` that does steps 3 to 5 in one run is planned; it does not exist yet. Credentials stay in the macOS Keychain (notarytool keychain profile), never in the repo.
+1. Every release is signed with one self-signed certificate, "Vissor Ununu Signing", with hardened runtime on and no timestamp. macOS keeps Full Disk Access by the app's signature, so the same certificate keeps it across updates.
+2. `scripts/build-release.sh [version] [build]` builds the Release configuration into `release/Ununu.app`, verifies the signature and prints the designated requirement (CONTRIBUTING.md "Release builds").
+   `scripts/build-dmg.sh` then packs it into `release/Ununu-<version>.dmg` with create-dmg and the background from `design/dmg/`, and signs the disk image with the same certificate.
+3. Gatekeeper does not accept a self-signed app, so the first launch needs the user's OK in System Settings > Privacy & Security.
+
+With a membership later: a Developer ID Application certificate, `xcrun notarytool submit --wait` and `xcrun stapler staple`, a DMG built with `hdiutil` (or `create-dmg`), signed and notarized as well, uploaded to ununu.app with an updated `appcast.xml`. Moving to Developer ID changes the signature, so people grant Full Disk Access once more after that update. Credentials stay in the macOS Keychain, never in the repo.
 
 ## App icon
 

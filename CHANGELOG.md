@@ -2,7 +2,7 @@
 
 All notable changes to Ununu are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Ununu uses [semantic versioning](https://semver.org/spec/v2.0.0.html). The rule library has its own version in `rules/rules.json`.
 
-## [1.0.0], unreleased
+## [1.0.0] - 2026-12-05
 
 The first version.
 

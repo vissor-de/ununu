@@ -2,7 +2,7 @@
 
 All notable changes to Ununu are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Ununu uses [semantic versioning](https://semver.org/spec/v2.0.0.html). The rule library has its own version in `rules/rules.json`.
 
-## [1.0.1], unreleased
+## [1.0.1] - 2026-12-05
 
 ### Fixed
 
@@ -37,5 +37,5 @@ The first version.
 - Runs on macOS 14 or later. Free software under GPL-3.0-or-later.
 - No network calls. Rule updates and app updates arrive with a later version.
 
-[1.0.1]: https://github.com/vissor-de/ununu/compare/v1.0.0...HEAD
+[1.0.1]: https://github.com/vissor-de/ununu/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/vissor-de/ununu/releases/tag/v1.0.0

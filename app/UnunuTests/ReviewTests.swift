@@ -83,6 +83,67 @@ private let skipped = item("skp", .skipped(reason: "Chrome is open"), bytes: 2 *
         #expect(model.canClean)
     }
 
+    @Test func selectAllAndDeselectAllInReviewFirst() {
+        let r1 = item("inst", .trash, bytes: 1 * gb, safety: .review, path: "/Users/test/Downloads/a.dmg")
+        let r2 = item("inst", .trash, bytes: 2 * gb, safety: .review, path: "/Users/test/Downloads/b.dmg")
+        var model = ReviewModel(plan: plan([npm, r1, r2]), freeNow: 80 * gb, totalBytes: 500 * gb)
+        model.emptyTrash = true
+        #expect(model.canSelectAll(in: .reviewFirst))
+        #expect(!model.canDeselectAll(in: .reviewFirst))
+
+        // Select all: every Review first row ticked; the total, Free after and Clean follow at once.
+        model.selectAll(in: .reviewFirst)
+        #expect(model.tickedReview == [r1.id, r2.id])
+        #expect(model.cleanBytes == 11 * gb)
+        #expect(model.freeAfter == 91 * gb)
+        #expect(model.planToRun.estimatedBytes == 11 * gb)
+        #expect(!model.canSelectAll(in: .reviewFirst))
+        #expect(model.canDeselectAll(in: .reviewFirst))
+
+        // Deselect all: none ticked, back to the tool item alone.
+        model.deselectAll(in: .reviewFirst)
+        #expect(model.tickedReview.isEmpty)
+        #expect(model.cleanBytes == 8 * gb)
+        #expect(model.freeAfter == 88 * gb)
+
+        // Only the group with checkboxes has them; the others change nothing.
+        model.selectAll(in: .tool)
+        #expect(model.tickedReview.isEmpty)
+        #expect(ReviewGroupKind.allCases.filter(\.hasCheckboxes) == [.reviewFirst])
+        model.tickedReview = [r1.id]
+        model.deselectAll(in: .trash)
+        #expect(model.tickedReview == [r1.id])
+        // Mixed: both buttons work.
+        #expect(model.canSelectAll(in: .reviewFirst))
+        #expect(model.canDeselectAll(in: .reviewFirst))
+    }
+
+    @Test func clearsCleanWhenEverythingIsReviewAndDeselected() {
+        var model = ReviewModel(plan: plan([installer]), tickedReview: [installer.id], freeNow: 80 * gb, totalBytes: 500 * gb)
+        #expect(model.canClean)
+        model.deselectAll(in: .reviewFirst)
+        #expect(!model.canClean)
+        model.selectAll(in: .reviewFirst)
+        #expect(model.canClean)
+    }
+
+    @Test func selectAllVoiceOverLabels() {
+        #expect(ReviewGroupKind.reviewFirst.selectAllLabel == "Select all review first items")
+        #expect(ReviewGroupKind.reviewFirst.deselectAllLabel == "Deselect all review first items")
+    }
+
+    @Test func reviewOpensWithWhatWasTickedInCleanable() {
+        let r1 = item("inst", .trash, bytes: 1 * gb, safety: .review, path: "/Users/test/Downloads/a.dmg")
+        let r2 = item("inst", .trash, bytes: 2 * gb, safety: .review, path: "/Users/test/Downloads/b.dmg")
+        let full = plan([npm, r1, r2])
+        // Only the ticked review item, never the other one, never a non-review item (those have no checkbox).
+        #expect(ReviewModel.ticked(plan: full, selection: [npm.id, r2.id]) == [r2.id])
+        #expect(ReviewModel.ticked(plan: full, selection: [npm.id]).isEmpty)
+        #expect(ReviewModel.ticked(plan: full, selection: [npm.id, r1.id, r2.id]) == [r1.id, r2.id])
+        // An id not in the plan is never ticked.
+        #expect(ReviewModel.ticked(plan: plan([npm]), selection: [r1.id]).isEmpty)
+    }
+
     @Test func groupOrderAndEmptyGroupsHidden() {
         #expect(review.groups.map(\.kind) == [.reviewFirst, .tool, .direct, .trash, .adminOnly, .skipped])
         let some = ReviewModel(plan: plan([derived, npm]), freeNow: 80 * gb, totalBytes: 500 * gb)

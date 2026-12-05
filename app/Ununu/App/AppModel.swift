@@ -340,6 +340,8 @@ final class AppModel {
             return
         }
         if section == .history && self.section != .history { history.open() }
+        // Space map again while on it: back to the top, as a Finder sidebar click goes to that folder.
+        if section == .spaceMap && self.section == .spaceMap { spaceMap.goToTop() }
         self.section = section
         rescanIfStale()
     }

@@ -112,7 +112,7 @@ Order matters for the real gain. Ununu runs actions in this order:
 
 - One review screen before every clean: total size, item list grouped by category, which items go to Trash and which are removed directly.
 - No clean starts without an explicit button press. No scheduled automatic cleaning in v1.
-- Items marked `review` require ticking each one individually. No "select all" for review items.
+- Cleanable never offers Select all for Review first items. In Review, Select all and Deselect all only act on Review first items that are already in the plan; they never add an item to the plan.
 
 ## History and undo
 

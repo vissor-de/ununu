@@ -20,9 +20,17 @@ enum ReviewGroupKind: CaseIterable, Sendable {
         }
     }
 
+    /// Whether the group's rows have their own checkbox, with Select all and Deselect all in its header.
+    var hasCheckboxes: Bool { self == .reviewFirst }
+
+    /// VoiceOver for the header's buttons: "Select all review first items", "Deselect all review first items".
+    var selectAllLabel: String { "Select all \(title.lowercased()) items" }
+    var deselectAllLabel: String { "Deselect all \(title.lowercased()) items" }
+
+    /// The note after the title. A group with checkboxes has Select all and Deselect all there instead.
     var note: String {
         switch self {
-        case .reviewFirst: "tick each one"
+        case .reviewFirst: ""
         case .tool: "safest way"
         case .direct: "rebuildable"
         case .trash: "can be put back"
@@ -151,6 +159,31 @@ struct ReviewModel: Equatable, Sendable {
     fileprivate static func commandLine(_ command: PlannedCommand) -> String {
         ([command.tool] + command.arguments).joined(separator: " ")
     }
+
+    // MARK: Ticks
+
+    /// The ids of the rows in groups with checkboxes (Review first): every planned review-level item.
+    var tickableIDs: Set<String> { Set(plan.plannedItems.filter { $0.safety == .review }.map(\.id)) }
+
+    /// Review opens with exactly what was ticked in Cleanable: the planned review items whose id is in the Cleanable
+    /// selection. Nothing else starts ticked.
+    static func ticked(plan: CleanPlan, selection: Set<String>) -> Set<String> {
+        Set(plan.plannedItems.filter { $0.safety == .review }.map(\.id)).intersection(selection)
+    }
+
+    /// The ids of a group's rows that have a checkbox; empty for groups without.
+    func tickableIDs(in kind: ReviewGroupKind) -> Set<String> {
+        kind.hasCheckboxes ? tickableIDs : []
+    }
+
+    /// Select all in a group's header: every row of the group ticked.
+    mutating func selectAll(in kind: ReviewGroupKind) { tickedReview.formUnion(tickableIDs(in: kind)) }
+
+    /// Deselect all in a group's header: every row of the group unticked.
+    mutating func deselectAll(in kind: ReviewGroupKind) { tickedReview.subtract(tickableIDs(in: kind)) }
+
+    func canSelectAll(in kind: ReviewGroupKind) -> Bool { !tickableIDs(in: kind).isSubset(of: tickedReview) }
+    func canDeselectAll(in kind: ReviewGroupKind) -> Bool { !tickableIDs(in: kind).isDisjoint(with: tickedReview) }
 
     // MARK: Totals
 

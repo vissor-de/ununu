@@ -280,11 +280,12 @@ struct MapModel: Sendable {
         return result.sorted { $0.bytes != $1.bytes ? $0.bytes > $1.bytes : $0.id < $1.id }
     }
 
-    /// The same path with fresh tiles, or nil when any part of it is gone.
-    func resolve(_ path: [MapTile]) -> [MapTile]? {
+    /// The longest start of `path` that still exists, with fresh tiles: the whole path when nothing is gone, else up
+    /// to the nearest parent of the first part that is gone (empty: All folders).
+    func resolvePrefix(_ path: [MapTile]) -> [MapTile] {
         var resolved: [MapTile] = []
         for crumb in path {
-            guard let fresh = children(of: resolved.last).first(where: { $0.id == crumb.id }), fresh.canDrill else { return nil }
+            guard let fresh = children(of: resolved.last).first(where: { $0.id == crumb.id }), fresh.canDrill else { break }
             resolved.append(fresh)
         }
         return resolved

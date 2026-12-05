@@ -93,18 +93,22 @@ private struct RunRow: View {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(HistoryModel.dateLine(entry.startedAt, now: now))
+                        .lineLimit(1)
                         .font(.geist(size: 14, weight: .medium))
                         .foregroundStyle(Palette.text)
                     Text(HistoryModel.runSubLine(entry))
+                        .lineLimit(1)
                         .font(.geist(size: 13))
                         .foregroundStyle(Palette.secondary(on: selected ? .selectedRow : .window))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     Text(gain.number)
+                        .oneLineLabel()
                         .font(.geist(size: 24, weight: .light))
                         .tracking(-0.72)
                     Text(gain.unit)
+                        .oneLineLabel()
                         .font(.geist(size: 13, weight: .medium))
                 }
                 .foregroundStyle(Palette.text)

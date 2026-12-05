@@ -17,6 +17,7 @@ struct PrimaryButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
+                .oneLineLabel()
                 .font(.geist(size: fontSize, weight: .semibold))
                 .foregroundStyle(Palette.onCleanable)
                 .padding(.horizontal, horizontalPadding)
@@ -65,6 +66,7 @@ struct SecondaryButton: View {
         HStack(spacing: spacing) {
             if let icon, iconPlacement == .leading { Icon(name: icon, size: iconSize) }
             Text(title)
+                .oneLineLabel()
                 .font(.geist(size: fontSize, weight: .medium))
             if let icon, iconPlacement == .trailing { Icon(name: icon, size: iconSize) }
         }
@@ -114,19 +116,30 @@ struct TextButton: View {
     /// What it sits on: text2 where that reaches 4.5:1, else text (ContrastPairs).
     var backdrop: ContrastPairs.Backdrop = .window
     var fontSize: CGFloat = 14
+    /// What VoiceOver says, when the visible title is not enough ("Select all review first items").
+    var accessibilityLabel: String?
     let action: () -> Void
     @Environment(\.isEnabled) private var isEnabled
 
     var body: some View {
         Button(action: action) {
             Text(title)
+                .oneLineLabel()
                 .font(.geist(size: fontSize, weight: .medium))
                 .foregroundStyle(Palette.secondary(on: backdrop))
                 .contentShape(Rectangle())
                 .opacity(isEnabled ? 1 : 0.4)
         }
         .buttonStyle(PressFeedback())
-        .accessibilityLabel(title)
+        .accessibilityLabel(accessibilityLabel ?? title)
+    }
+}
+
+extension View {
+    /// Every button label stays on one line at its full width: it never wraps and never truncates. Layouts make
+    /// room for it instead (Cleanable's footer drops its hint and shortens its selection buttons first).
+    func oneLineLabel() -> some View {
+        lineLimit(1).fixedSize(horizontal: true, vertical: false)
     }
 }
 

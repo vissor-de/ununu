@@ -87,6 +87,12 @@ final class MapController {
         return bars
     }
 
+    /// Clicking Space map in the sidebar while on the map: back to the top.
+    func goToTop() {
+        guard let map = liveMap ?? map else { return }
+        navigation.reset(map)
+    }
+
     /// Builds the map from the scan ScanController holds, off the main actor; never starts a scan. While a scan runs the
     /// shown map stays. A build whose inputs changed before it finished is dropped.
     func refresh() {

@@ -388,9 +388,12 @@ enum CleanableList {
         rows.contains { $0.rule.safety == .review && !$0.isDisabled }
     }
 
-    /// Clean only this: exactly the row's selectable matches, review-level ones included (the user picked this row).
-    static func onlyThis(_ row: RuleRow) -> Set<String> {
-        Set(row.selectableMatches.map(\.id))
+    /// Clean only this: exactly the row's ticked parts, folders or files ticked in the detail panel included. With
+    /// nothing of the row ticked, all its selectable matches, review-level ones included (the user picked this row).
+    static func onlyThis(_ row: RuleRow, selection: Set<String> = []) -> Set<String> {
+        let all = Set(row.selectableMatches.map(\.id))
+        let ticked = all.intersection(selection)
+        return ticked.isEmpty ? all : ticked
     }
 
 
@@ -504,11 +507,17 @@ struct CleanableSelection: Equatable, Sendable {
     /// Set while Review shows a "Clean only this" plan.
     private(set) var beforeCleanOnly: Set<String>?
 
-    /// Replaces the selection with the row's selectable matches, remembering what was selected.
+    /// Replaces the selection with the row's ticked matches (all its selectable ones when none is ticked),
+    /// remembering what was selected. A second "Clean only this" goes by the selection saved by the first.
     mutating func cleanOnly(_ row: RuleRow) {
         if beforeCleanOnly == nil { beforeCleanOnly = ids }
-        ids = CleanableList.onlyThis(row)
+        ids = CleanableList.onlyThis(row, selection: beforeCleanOnly ?? ids)
     }
+
+    /// What the user ticked themselves among the selected ids: all of them, or after "Clean only this" only those that
+    /// were ticked before it. Review first items carry over to Review ticked only from here, so "Clean only this" on
+    /// an item with nothing ticked never ticks its Review first parts for the user.
+    var explicitTicks: Set<String> { beforeCleanOnly.map { $0.intersection(ids) } ?? ids }
 
     /// Back from Review: the selection as it was before "Clean only this", if that is how Review opened.
     mutating func restore() {

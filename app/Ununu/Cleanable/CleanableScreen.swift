@@ -188,6 +188,10 @@ struct CleanableScreen: View {
     /// 72 high with a top line: "<rows> of <rows> selected" (rows with something to clean), Select all and Deselect
     /// all, the selected total, Review and clean. With nothing to clean: "Nothing to clean right now" in text2 where
     /// the total was, and Review and clean disabled.
+    ///
+    /// Nothing in it ever wraps. When the column is narrow, the hint goes first, then Select all and Deselect all
+    /// move into a menu on the count; the count, the total and Review and clean always show in full. At the smallest
+    /// window (1100 wide: a 500 pt column next to the 379 pt detail panel) the compact form is the one shown.
     private func bottomBar(items: [RuleRow]) -> some View {
         let selection = model.cleanableSelection
         let cleanable = CleanableList.cleanableRows(items)
@@ -195,48 +199,115 @@ struct CleanableScreen: View {
         let selected = cleanable.filter { $0.checkState(selection) != .empty }
         let bytes = cleanable.reduce(Int64(0)) { $0 + $1.selectedBytes(selection) }
         let matches = cleanable.flatMap(\.matches)
-        let nothing = cleanable.isEmpty && !scan.isRunning && scan.phase != .idle
-        return HStack(spacing: 12) {
-            if !nothing {
-                Text("\(selected.count) of \(cleanable.count) selected")
-                    .font(.geist(size: 14))
-                    .foregroundStyle(Palette.secondary())
-                HStack(spacing: 16) {
-                    TextButton(title: "Select all", fontSize: 14) { model.selectAll() }
-                        .disabled(!CleanableList.canSelectAll(matches, selection))
-                    TextButton(title: "Deselect all", fontSize: 14) { model.deselectAll() }
-                        .disabled(!CleanableList.canDeselectAll(matches, selection))
+        let bar = FooterState(
+            count: "\(selected.count) of \(cleanable.count) selected",
+            canSelectAll: CleanableList.canSelectAll(matches, selection),
+            canDeselectAll: CleanableList.canDeselectAll(matches, selection),
+            showsHint: CleanableList.hasReviewRows(items),
+            nothing: cleanable.isEmpty && !scan.isRunning && scan.phase != .idle,
+            bytes: bytes,
+            canReview: !selected.isEmpty)
+        return ViewThatFits(in: .horizontal) {
+            footer(bar, select: .buttons, hint: bar.showsHint)
+            footer(bar, select: .buttons, hint: false)
+            footer(bar, select: .menu, hint: false)
+            footer(bar, select: .menu, hint: false, tight: true)
+        }
+        .frame(height: 71)
+        .overlay(alignment: .top) { Rectangle().fill(Palette.separator).frame(height: 1).offset(y: -1) }
+        .padding(.top, 1)
+    }
+
+    private struct FooterState {
+        var count: String
+        var canSelectAll: Bool
+        var canDeselectAll: Bool
+        var showsHint: Bool
+        var nothing: Bool
+        var bytes: Int64
+        var canReview: Bool
+    }
+
+    private enum SelectForm { case buttons, menu }
+
+    /// One layout of the bottom bar. `tight` is the last resort: less padding and spacing, never smaller text.
+    private func footer(_ bar: FooterState, select: SelectForm, hint: Bool, tight: Bool = false) -> some View {
+        HStack(spacing: tight ? 8 : 12) {
+            if !bar.nothing {
+                switch select {
+                case .buttons:
+                    countText(bar.count)
+                    HStack(spacing: 16) {
+                        TextButton(title: "Select all", fontSize: 14) { model.selectAll() }
+                            .disabled(!bar.canSelectAll)
+                        TextButton(title: "Deselect all", fontSize: 14) { model.deselectAll() }
+                            .disabled(!bar.canDeselectAll)
+                    }
+                case .menu:
+                    selectMenu(bar)
                 }
             }
-            if CleanableList.hasReviewRows(items) {
+            if hint {
                 Text("Review first items are ticked one by one")
                     .font(.geist(size: 13))
                     .foregroundStyle(Palette.secondary())
                     .lineLimit(1)
-                    .truncationMode(.tail)
+                    .fixedSize(horizontal: true, vertical: false)
             }
             Spacer(minLength: 0)
-            if nothing {
+            if bar.nothing {
                 Text(EdgeStates.nothingToCleanNow)
                     .font(.geist(size: 14))
                     .foregroundStyle(Palette.secondary())
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
             } else {
-                Text(SizeLabels.selectedTotal(bytes))
+                Text(SizeLabels.selectedTotal(bar.bytes))
                     .font(.geist(size: 20))
                     .tracking(-0.4)
                     .foregroundStyle(Palette.text)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
                     .numericTransition(reduceMotion)
             }
-            PrimaryButton(title: "Review and clean", height: 40, horizontalPadding: 22, fontSize: 14) {
+            PrimaryButton(title: "Review and clean", height: 40, horizontalPadding: tight ? 18 : 22, fontSize: 14) {
                 model.startReview()
             }
-            .disabled(selected.isEmpty)
+            .disabled(!bar.canReview)
         }
-        .padding(.leading, 32)
+        .padding(.leading, tight ? 24 : 32)
         .padding(.trailing, 24)
-        .frame(height: 71)
-        .overlay(alignment: .top) { Rectangle().fill(Palette.separator).frame(height: 1).offset(y: -1) }
-        .padding(.top, 1)
+    }
+
+    private func countText(_ count: String) -> some View {
+        Text(count)
+            .font(.geist(size: 14))
+            .foregroundStyle(Palette.secondary())
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+    }
+
+    /// The compact form of Select all and Deselect all: the count opens a menu with both.
+    private func selectMenu(_ bar: FooterState) -> some View {
+        Menu {
+            Button("Select all") { model.selectAll() }
+                .disabled(!bar.canSelectAll)
+            Button("Deselect all") { model.deselectAll() }
+                .disabled(!bar.canDeselectAll)
+        } label: {
+            HStack(spacing: 4) {
+                countText(bar.count)
+                Icon(name: .chevronDown, size: 12)
+                    .foregroundStyle(Palette.secondary())
+            }
+            .contentShape(Rectangle())
+        }
+        .menuStyle(.button)
+        .buttonStyle(PressFeedback())
+        .menuIndicator(.hidden)
+        .fixedSize()
+        .accessibilityLabel(bar.count)
+        .accessibilityHint("Select all or deselect all")
     }
 
     // MARK: Nothing to clean
@@ -316,6 +387,7 @@ struct SegmentedControl<Value: Hashable>: View {
                 let chosen = value == selection
                 Button { selection = value } label: {
                     Text(title)
+                        .oneLineLabel()
                         .font(.geist(size: 13, weight: .medium))
                         .foregroundStyle(Palette.primaryOrSecondary(chosen, on: .selectedRow))
                         .padding(.horizontal, 14)

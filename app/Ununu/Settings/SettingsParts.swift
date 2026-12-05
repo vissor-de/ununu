@@ -116,7 +116,7 @@ struct AddFolderButton: View {
         Button(action: action) {
             HStack(spacing: 6) {
                 Icon(name: .plus, size: 15)
-                Text("Add folder").font(.geist(size: 13, weight: .medium))
+                Text("Add folder").oneLineLabel().font(.geist(size: 13, weight: .medium))
             }
             .foregroundStyle(Palette.text)
             .padding(.leading, 10)

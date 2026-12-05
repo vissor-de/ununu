@@ -21,8 +21,8 @@ struct KeptGroupView: View {
                     Icon(name: expanded ? .chevronDown : .chevronRight, size: 17)
                         .foregroundStyle(Palette.secondary())
                     HStack(spacing: 0) {
-                        Text(KeptGroup.title).font(.geist(size: 15, weight: .medium)).foregroundStyle(Palette.text)
-                        Text("  " + group.summary).font(.geist(size: 15)).foregroundStyle(Palette.secondary())
+                        Text(KeptGroup.title).oneLineLabel().font(.geist(size: 15, weight: .medium)).foregroundStyle(Palette.text)
+                        Text("  " + group.summary).oneLineLabel().font(.geist(size: 15)).foregroundStyle(Palette.secondary())
                     }
                     Spacer(minLength: 0)
                 }

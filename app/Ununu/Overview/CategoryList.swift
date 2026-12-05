@@ -92,6 +92,7 @@ private struct CategoryRow: View {
                 Icon(name: total.icon, size: 20)
                     .foregroundStyle(filled ? Palette.onPick : total.category.iconColor)
                 Text(total.name)
+                    .oneLineLabel()
                     .font(.geist(size: 14, weight: .medium))
                     .foregroundStyle(filled ? Palette.onPick : Palette.text)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -99,6 +100,7 @@ private struct CategoryRow: View {
                     TidyMark(size: .small)
                 } else {
                     Text(size)
+                        .oneLineLabel()
                         .font(.geist(size: 14))
                         .foregroundStyle(filled ? Palette.pickSub : Palette.text2)
                         .numericTransition(reduceMotion)

@@ -206,6 +206,36 @@ private func mixedItems() -> [CleanableItem] {
     ])
 }
 
+/// Review as startReview opens it: the selection planned, the user's own ticks carried over.
+private func reviewFor(_ items: [CleanableItem], _ selection: Set<String>, ticks: Set<String>? = nil) -> ReviewModel {
+    let matches = CleanableList.selectedForReview(items.map(\.matched), selection: selection)
+    let plan = CleanPlanner.plan(matches, snapshot: SystemSnapshot(), resolver: ToolResolver(searchDirectories: []))
+    return ReviewModel(plan: plan, tickedReview: ReviewModel.ticked(plan: plan, selection: ticks ?? selection),
+                       freeNow: 10 * gb, totalBytes: 100 * gb)
+}
+
+@Suite struct TicksCarryOverTests {
+    @Test func defaultsLeaveReviewFirstUnticked() {
+        let items = mixedItems()
+        let review = reviewFor(items, CleanableList.defaultSelection(items))
+        #expect(review.tickedReview.isEmpty)
+        #expect(!review.groups.contains { $0.kind == .reviewFirst })
+    }
+
+    @Test func aTickedReviewItemArrivesTicked() throws {
+        let items = mixedItems()
+        let a = try #require(items.first { $0.matched.result.path.hasSuffix("a.dmg") })
+        let b = try #require(items.first { $0.matched.result.path.hasSuffix("b.dmg") })
+        let review = reviewFor(items, CleanableList.defaultSelection(items).union([a.id]))
+        // Only the ticked one is planned, and it arrives ticked; b was never ticked, so it is not there at all.
+        #expect(review.tickedReview == [a.id])
+        #expect(review.itemsToClean.contains { $0.id == a.id })
+        #expect(!review.plan.plannedItems.contains { $0.id == b.id })
+        #expect(review.groups.first?.kind == .reviewFirst)
+        #expect(review.groups.first?.rows.map(\.id) == [a.id])
+    }
+}
+
 private func ruleIds(_ items: [CleanableItem], _ selection: Set<String>) -> Set<String> {
     Set(items.filter { selection.contains($0.id) }.map(\.rule.id))
 }
@@ -269,15 +299,17 @@ private func ruleIds(_ items: [CleanableItem], _ selection: Set<String>) -> Set<
         #expect(ruleIds(items, selection.ids) == ["review"])
         #expect(selection.ids.count == 2)
 
-        // Review: the planned review items arrive in Review first, unticked.
-        let matches = items.filter { selection.ids.contains($0.id) }
-            .map { SelectedItem(result: $0.matched.result, rule: $0.matched.rule) }
-        let plan = CleanPlanner.plan(matches, snapshot: SystemSnapshot(), resolver: ToolResolver(searchDirectories: []))
-        let review = ReviewModel(plan: plan, freeNow: 10 * gb, totalBytes: 100 * gb)
+        // Review: nothing of the row was ticked, so Clean only this took all of it. The user ticked none of these
+        // Review first items, so they arrive unticked, as in 1.0.0, and nothing is cleaned until they tick them.
+        #expect(selection.explicitTicks.isEmpty)
+        var review = reviewFor(items, selection.ids, ticks: selection.explicitTicks)
         #expect(review.tickedReview.isEmpty)
         #expect(review.groups.map(\.kind) == [.reviewFirst])
         #expect(review.groups[0].rows.flatMap(\.items).count == 2)
         #expect(review.itemsToClean.isEmpty)
+        #expect(!review.canClean)
+        review.selectAll(in: .reviewFirst)
+        #expect(review.itemsToClean.count == 2)
 
         // Back restores the selection from before.
         selection.restore()
@@ -295,6 +327,52 @@ private func ruleIds(_ items: [CleanableItem], _ selection: Set<String>) -> Set<
         selection.cleanOnly(try #require(rows.first { $0.rule.id == "review" }))
         selection.restore()
         #expect(selection.ids == before)
+    }
+
+    @Test func cleansOnlyTheTickedPartsOfTheRow() throws {
+        let items = mixedItems()
+        let rows = CleanableList.rows(items)
+        let reviewRow = try #require(rows.first { $0.rule.id == "review" })
+        // One file ticked in the detail panel, next to the default selection.
+        let b = try #require(items.first { $0.matched.result.path.hasSuffix("b.dmg") })
+        var selection = CleanableSelection(ids: CleanableList.defaultSelection(items).union([b.id]))
+        let before = selection.ids
+
+        selection.cleanOnly(reviewRow)
+        #expect(selection.ids == [b.id])
+        #expect(selection.explicitTicks == [b.id])
+        let review = reviewFor(items, selection.ids, ticks: selection.explicitTicks)
+        #expect(review.tickedReview == [b.id])
+        #expect(review.itemsToClean.map(\.id) == [b.id])
+
+        selection.restore()
+        #expect(selection.ids == before)
+    }
+
+    @Test func cleanOnlyOfASafeRowKeepsItsTickedParts() throws {
+        let items = CleanableList.items(from: [
+            matched("nm", safety: .rebuildable, path: "/Users/test/a/node_modules"),
+            matched("nm", safety: .rebuildable, path: "/Users/test/b/node_modules"),
+            matched("safe"),
+        ])
+        let row = try #require(CleanableList.rows(items).first { $0.rule.id == "nm" })
+        let a = try #require(items.first { $0.matched.result.path.hasPrefix("/Users/test/a/") })
+        let safe = try #require(items.first { $0.rule.id == "safe" })
+        // The user unticked b in the detail panel: only a is cleaned.
+        var selection = CleanableSelection(ids: [a.id, safe.id])
+        selection.cleanOnly(row)
+        #expect(selection.ids == [a.id])
+        #expect(CleanableList.onlyThis(row, selection: []).count == 2)
+    }
+
+    @Test func secondCleanOnlyUsesTheTicksSavedByTheFirst() throws {
+        let items = mixedItems()
+        let rows = CleanableList.rows(items)
+        let a = try #require(items.first { $0.matched.result.path.hasSuffix("a.dmg") })
+        var selection = CleanableSelection(ids: CleanableList.defaultSelection(items).union([a.id]))
+        selection.cleanOnly(try #require(rows.first { $0.rule.id == "safe" }))
+        selection.cleanOnly(try #require(rows.first { $0.rule.id == "review" }))
+        #expect(selection.ids == [a.id])
     }
 
     @Test func fullyInUseRowSelectsNothing() throws {

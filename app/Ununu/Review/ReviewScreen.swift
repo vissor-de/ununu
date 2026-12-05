@@ -22,7 +22,8 @@ struct ReviewScreen: View {
                             SummaryCard(review: review)
                                 .frame(width: 420)
                                 .frame(minHeight: max(0, viewport.size.height - 64))
-                            ReviewList(review: review, toggle: model.toggleReviewItem)
+                            ReviewList(review: review, toggle: model.toggleReviewItem,
+                                       selectAll: model.selectAllReview, deselectAll: model.deselectAllReview)
                                 .padding(.top, 4)
                                 .frame(maxWidth: .infinity, alignment: .topLeading)
                         }
@@ -199,6 +200,8 @@ struct FreeBar: View {
 private struct ReviewList: View {
     let review: ReviewModel
     let toggle: (String) -> Void
+    let selectAll: (ReviewGroupKind) -> Void
+    let deselectAll: (ReviewGroupKind) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 26) {
@@ -210,9 +213,13 @@ private struct ReviewList: View {
                             .foregroundStyle(Palette.text)
                             .accessibilityAddTraits(.isHeader)
                         Spacer(minLength: 12)
-                        Text(group.kind.note)
-                            .font(.geist(size: 13))
-                            .foregroundStyle(Palette.secondary())
+                        if group.kind.hasCheckboxes {
+                            selectButtons(group.kind)
+                        } else {
+                            Text(group.kind.note)
+                                .font(.geist(size: 13))
+                                .foregroundStyle(Palette.secondary())
+                        }
                     }
                     .padding(.horizontal, 4)
                     VStack(spacing: 0) {
@@ -226,6 +233,23 @@ private struct ReviewList: View {
                     }
                 }
             }
+        }
+    }
+}
+
+extension ReviewList {
+    /// Select all and Deselect all for a group with checkboxes, in place of its note. Totals, the Free after bar and
+    /// the Clean button follow at once, since they are computed from the ticks.
+    private func selectButtons(_ kind: ReviewGroupKind) -> some View {
+        HStack(spacing: 16) {
+            TextButton(title: "Select all", fontSize: 13, accessibilityLabel: kind.selectAllLabel) {
+                selectAll(kind)
+            }
+            .disabled(!review.canSelectAll(in: kind))
+            TextButton(title: "Deselect all", fontSize: 13, accessibilityLabel: kind.deselectAllLabel) {
+                deselectAll(kind)
+            }
+            .disabled(!review.canDeselectAll(in: kind))
         }
     }
 }
@@ -316,6 +340,7 @@ private struct PillSwitchStyle: ToggleStyle {
                 .frame(width: 34, height: 20)
                 .motionAnimation(.easeOut(duration: 0.2), value: configuration.isOn)
                 configuration.label
+                    .oneLineLabel()
                     .font(.geist(size: 14))
                     .foregroundStyle(Palette.secondary())
             }

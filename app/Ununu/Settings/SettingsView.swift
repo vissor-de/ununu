@@ -50,6 +50,7 @@ struct SettingsView: View {
                     VStack(spacing: 4) {
                         Icon(name: tab.icon, size: 20)
                         Text(tab.title)
+                            .oneLineLabel()
                             .font(.geist(size: 12, weight: .medium))
                     }
                     .foregroundStyle(Palette.primaryOrSecondary(chosen, on: .gradientWindow))

@@ -420,10 +420,254 @@ private func tile(_ model: MapModel, _ id: String, in path: [MapTile] = []) thro
         #expect(navigation.crumbs(rescanned) == ["Macintosh HD", "All folders", "Library and app data", "Caches"])
         #expect(navigation.selected(rescanned)?.name == "com.google.Chrome")
 
-        // Caches is gone: back to All folders, the largest tile selected.
+        // Caches is gone: its nearest parent that still exists, the largest tile there selected.
         let gone = model(tree: tree(keepCaches: false))
         navigation.rebuild(gone)
+        #expect(navigation.crumbs(gone) == ["Macintosh HD", "All folders", "Library and app data"])
+        #expect(navigation.selectionID == MapModel.defaultSelection(navigation.tiles(gone))?.id)
+        #expect(navigation.selected(gone) != nil)
+    }
+}
+
+/// Every way back up works from any depth, and nothing drills back in on its own.
+@Suite struct MapGoingBackTests {
+    /// /Applications/Deep.app with Contents (and Resources inside) and Info; without Contents after a rescan.
+    private func deepMap(keepContents: Bool = true, extra: Int64 = 0) -> MapModel {
+        let contents = dir("/d/Applications/Deep.app/Contents", own: 5 * gb, [
+            dir("/d/Applications/Deep.app/Contents/Resources", own: 10 * gb, [dir("/d/Applications/Deep.app/Contents/Resources/x", own: gb)]),
+        ])
+        let deep = dir("/d/Applications/Deep.app", (keepContents ? [contents] : []) + [
+            dir("/d/Applications/Deep.app/Info", own: 5 * gb + extra),
+        ])
+        return model(tree: tree(appsExtra: [deep]), overview: overview([.apps: 101 * gb + extra, .libraryAndAppData: 26 * gb,
+                                                                         .developerTools: 20 * gb, .systemAndMacOS: 41 * gb]))
+    }
+
+    /// Apps › Deep.app › Contents: three levels below All folders.
+    private func depthThree(_ map: MapModel) throws -> (MapNavigation, apps: MapTile, deep: MapTile, contents: MapTile) {
+        var navigation = MapNavigation()
+        navigation.selectDefault(map)
+        let apps = try tile(map, "area:apps")
+        navigation.drill(into: apps, map)
+        let deep = try #require(navigation.tiles(map).first { $0.name == "Deep.app" })
+        navigation.drill(into: deep, map)
+        let contents = try #require(navigation.tiles(map).first { $0.name == "Contents" })
+        navigation.drill(into: contents, map)
+        #expect(navigation.path.count == 3)
+        return (navigation, apps, deep, contents)
+    }
+
+    @Test func goBackByPathFromDepthThree() throws {
+        let map = deepMap()
+        var (navigation, apps, deep, _) = try depthThree(map)
+        let crumbs = navigation.crumbList(map)
+        #expect(crumbs.map(\.name) == ["Macintosh HD", "All folders", apps.name, "Deep.app", "Contents"])
+        #expect(crumbs.map(\.depth) == [0, 0, 1, 2, 3])
+        #expect(crumbs.map(\.isCurrent) == [false, false, false, false, true])
+
+        // The area: two levels up at once, Deep.app selected.
+        navigation.pop(to: crumbs[2].depth)
+        #expect(navigation.path.map(\.id) == [apps.id])
+        #expect(navigation.selectionID == deep.id)
+
+        // Macintosh HD from depth three: straight to the top.
+        var again = try depthThree(map).0
+        again.pop(to: again.crumbList(map)[0].depth)
+        #expect(again.path.isEmpty)
+        #expect(again.crumbs(map) == ["Macintosh HD", "All folders"])
+        #expect(again.selectionID == apps.id)
+        // At the top the volume leads nowhere further, and nothing breaks.
+        again.pop(to: 0)
+        again.back()
+        #expect(again.path.isEmpty)
+    }
+
+    @Test func goUpOneLevel() throws {
+        let map = deepMap()
+        var (navigation, apps, deep, contents) = try depthThree(map)
+        navigation.back()
+        #expect(navigation.path.map(\.id) == [apps.id, deep.id])
+        #expect(navigation.selectionID == contents.id)
+        navigation.back()
+        navigation.back()
         #expect(navigation.path.isEmpty)
-        #expect(navigation.selectionID == "area:apps")
+        #expect(navigation.selectionID == apps.id)
+    }
+
+    @Test func sidebarResetGoesToTheTop() throws {
+        let map = deepMap()
+        var navigation = try depthThree(map).0
+        navigation.reset(map)
+        #expect(navigation.path.isEmpty)
+        #expect(navigation.selectionID == MapModel.defaultSelection(navigation.tiles(map))?.id)
+        // Already at the top: stays there.
+        navigation.reset(map)
+        #expect(navigation.path.isEmpty)
+    }
+
+    @Test func levelKeptAcrossARebuild() throws {
+        let map = deepMap()
+        var (navigation, apps, deep, contents) = try depthThree(map)
+        // A new map of the same folders with new sizes (a rescan, the age setting, Clean anyway, a new free figure).
+        let rebuilt = deepMap(extra: 2 * gb)
+        navigation.rebuild(rebuilt)
+        #expect(navigation.path.map(\.id) == [apps.id, deep.id, contents.id])
+        #expect(navigation.path[1].bytes == deep.bytes + 2 * gb)
+        navigation.rebuild(rebuilt)
+        #expect(navigation.path.count == 3)
+        // After going back, a rebuild keeps the user up there too.
+        navigation.pop(to: 0)
+        navigation.rebuild(rebuilt)
+        #expect(navigation.path.isEmpty)
+        #expect(navigation.selectionID == apps.id)
+    }
+
+    @Test func parentFallbackWhenAFolderDisappears() throws {
+        let map = deepMap()
+        var (navigation, apps, deep, _) = try depthThree(map)
+        // Contents is gone: Deep.app, the nearest parent that still exists.
+        let gone = deepMap(keepContents: false)
+        navigation.rebuild(gone)
+        #expect(navigation.path.map(\.id) == [apps.id, deep.id])
+        #expect(navigation.selected(gone)?.name == "Info")
+        // Deep.app gone too: the area.
+        let noDeep = model()
+        navigation.rebuild(noDeep)
+        #expect(navigation.path.map(\.id) == [apps.id])
+        #expect(navigation.selected(noDeep) != nil)
+    }
+
+    @Test func noReentryIntoATileAfterGoingBack() throws {
+        let map = deepMap()
+        var (navigation, _, deep, contents) = try depthThree(map)
+        navigation.back()
+        // The folder just left is selected, but one click only picks it; a second click opens it.
+        #expect(navigation.selectionID == contents.id)
+        #expect(!navigation.drillsOnClick(contents))
+        navigation.select(contents)
+        #expect(navigation.drillsOnClick(contents))
+
+        // The same after jumping up by the path.
+        navigation.pop(to: 1)
+        #expect(navigation.selectionID == deep.id)
+        #expect(!navigation.drillsOnClick(deep))
+
+        // A drill that started one level down (a zoom finishing after the user went back) does nothing.
+        navigation.drill(into: contents, map)
+        #expect(navigation.path.count == 1)
+
+        // A new map never arms a tile.
+        navigation.rebuild(deepMap())
+        #expect(!navigation.drillsOnClick(deep))
+
+        // Drilling in selects the largest tile without arming it.
+        navigation.select(deep)
+        navigation.drill(into: deep, map)
+        let first = try #require(navigation.selected(map))
+        #expect(first.name == "Contents")
+        #expect(!navigation.drillsOnClick(first))
+    }
+
+    @Test func aZoomStartedBeforeALevelChangeIsOutOfDate() throws {
+        let map = deepMap()
+        var (navigation, apps, _, _) = try depthThree(map)
+        // Every change of level moves the generation on, so a drill animation that started before it does nothing.
+        var seen = navigation.generation
+        func changed(_ navigation: MapNavigation) -> Bool {
+            defer { seen = navigation.generation }
+            return navigation.generation != seen
+        }
+        navigation.back()
+        #expect(changed(navigation))
+        navigation.reset(map)
+        #expect(changed(navigation))
+        // Picking a tile, or a new map that keeps the level, is not a change of level.
+        navigation.select(apps)
+        #expect(!changed(navigation))
+        navigation.rebuild(deepMap(extra: gb))
+        #expect(!changed(navigation))
+        navigation.drill(into: apps, map)
+        #expect(changed(navigation))
+        // A new map that loses part of the path is.
+        navigation.drill(into: try #require(navigation.tiles(map).first { $0.name == "Deep.app" }), map)
+        navigation.drill(into: try #require(navigation.tiles(map).first { $0.name == "Contents" }), map)
+        _ = changed(navigation)
+        navigation.rebuild(deepMap(keepContents: false))
+        #expect(changed(navigation))
+        // The sidebar reset at the top is a change too: a zoom on the top level started before it stays undone.
+        navigation.reset(map)
+        _ = changed(navigation)
+        navigation.reset(map)
+        #expect(changed(navigation))
+    }
+
+    @Test func pathRowCollapsesButKeepsTheVolumeAndTheCurrentLevel() throws {
+        let map = deepMap()
+        let (navigation, apps, _, _) = try depthThree(map)
+        let crumbs = navigation.crumbList(map)
+        let middle = MapNavigation.collapse(crumbs, keepFirst: 2, keepLast: 2)
+        #expect(middle.head.map(\.name) == ["Macintosh HD", "All folders"])
+        #expect(middle.hidden.map(\.name) == [apps.name])
+        #expect(middle.tail.map(\.name) == ["Deep.app", "Contents"])
+        let tight = MapNavigation.collapse(crumbs, keepFirst: 1, keepLast: 1)
+        #expect(tight.head.map(\.name) == ["Macintosh HD"])
+        #expect(tight.hidden.map(\.depth) == [0, 1, 2])
+        #expect(tight.tail.map(\.name) == ["Contents"])
+        // Short paths are not collapsed.
+        let top = MapNavigation().crumbList(map)
+        #expect(MapNavigation.collapse(top, keepFirst: 1, keepLast: 1).head == top)
+    }
+}
+
+@Suite struct BackGestureTests {
+    @Test func twoFingerSwipeRightGoesBackOnce() {
+        var swipe = BackGesture.SwipeTracker()
+        let r1 = swipe.feed(phase: .began, deltaX: 10, deltaY: 1, naturalScrolling: true)
+        #expect(!r1)
+        let r2 = swipe.feed(phase: .changed, deltaX: 30, deltaY: 2, naturalScrolling: true)
+        #expect(!r2)
+        let r3 = swipe.feed(phase: .changed, deltaX: 30, deltaY: 0, naturalScrolling: true)
+        #expect(r3)
+        let r4 = swipe.feed(phase: .changed, deltaX: 80, deltaY: 0, naturalScrolling: true)
+        #expect(!r4)  // once per gesture
+        let r5 = swipe.feed(phase: .ended, deltaX: 0, deltaY: 0, naturalScrolling: true)
+        #expect(!r5)
+        // Without natural scrolling the deltas are the other way round.
+        let r6 = swipe.feed(phase: .began, deltaX: -40, deltaY: 0, naturalScrolling: false)
+        #expect(!r6)
+        let r7 = swipe.feed(phase: .changed, deltaX: -40, deltaY: 0, naturalScrolling: false)
+        #expect(r7)
+    }
+
+    @Test func aPauseInTheSwipeKeepsItGoing() {
+        var swipe = BackGesture.SwipeTracker()
+        let fingers = BackGesture.phase(began: false, continuing: true, ended: false)
+        #expect(fingers == .changed)
+        #expect(BackGesture.phase(began: true, continuing: false, ended: false) == .began)
+        #expect(BackGesture.phase(began: false, continuing: false, ended: true) == .ended)
+        #expect(BackGesture.phase(began: false, continuing: false, ended: false) == .other)
+        let r1 = swipe.feed(phase: .began, deltaX: 30, deltaY: 0, naturalScrolling: true)
+        // The fingers rest (a stationary event): still the same gesture.
+        let r2 = swipe.feed(phase: fingers, deltaX: 0, deltaY: 0, naturalScrolling: true)
+        let r3 = swipe.feed(phase: .changed, deltaX: 40, deltaY: 0, naturalScrolling: true)
+        #expect(!r1)
+        #expect(!r2)
+        #expect(r3)
+    }
+
+    @Test func leftOrVerticalSwipesDoNothing() {
+        var swipe = BackGesture.SwipeTracker()
+        _ = swipe.feed(phase: .began, deltaX: -50, deltaY: 0, naturalScrolling: true)
+        let r8 = swipe.feed(phase: .changed, deltaX: -50, deltaY: 0, naturalScrolling: true)
+        #expect(!r8)
+        _ = swipe.feed(phase: .began, deltaX: 40, deltaY: 60, naturalScrolling: true)
+        let r9 = swipe.feed(phase: .changed, deltaX: 40, deltaY: 60, naturalScrolling: true)
+        #expect(!r9)
+        // Events outside a gesture (a mouse wheel) never count.
+        var wheel = BackGesture.SwipeTracker()
+        let r10 = wheel.feed(phase: .changed, deltaX: 500, deltaY: 0, naturalScrolling: true)
+        #expect(!r10)
+        #expect(BackGesture.mouseBackButton == 3)
+        #expect(BackGesture.escapeKeyCode == 53)
     }
 }

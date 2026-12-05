@@ -16,6 +16,10 @@ struct SpaceMapScreen: View {
     /// The tile the arrow keys are on. It is also the selected tile, so the detail panel follows the keyboard.
     @State private var focusedTileID: String?
     @FocusState private var mapFocused: Bool
+    /// Bumped by every move between levels, so a zoom that finishes after the user went back does nothing.
+    @State private var zoomToken = 0
+    /// Escape, the mouse back button and the swipe.
+    @State private var backGestures = BackGestureMonitor()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -31,15 +35,17 @@ struct SpaceMapScreen: View {
             }
         }
         .background {
-            // Escape goes one level up.
-            Button("") { goBack() }
-                .keyboardShortcut(.cancelAction)
-                .disabled(model.spaceMap.navigation.path.isEmpty)
-                .opacity(0)
-                .focusable(false)
+            WindowAnchor { [backGestures] window in backGestures.attach(window) }
+                .frame(width: 0, height: 0)
                 .accessibilityHidden(true)
         }
-        .onAppear { model.spaceMap.refresh() }
+        // VoiceOver's escape gesture goes one level up too.
+        .accessibilityAction(.escape) { goBack() }
+        .onAppear {
+            model.spaceMap.refresh()
+            backGestures.start(canGoBack: { [model] in !model.spaceMap.navigation.path.isEmpty }, goBack: { goBack() })
+        }
+        .onDisappear { backGestures.stop() }
         .onChange(of: model.scan.phase) { _, _ in model.spaceMap.refresh() }
         .onChange(of: model.scan.diskScan?.overview.scannedAt) { _, _ in model.spaceMap.refresh() }
     }
@@ -74,46 +80,111 @@ struct SpaceMapScreen: View {
 
     // MARK: Path row
 
+    /// The volume, All folders and each level drilled into, then the legend. It always fits on one line: the legend
+    /// goes first, then the levels between All folders and the last two are gathered in a "…" menu, then all but the
+    /// volume and the current level. The volume never shrinks; a long current name shortens in the middle.
     private func breadcrumb(_ map: MapModel) -> some View {
-        let crumbs = model.spaceMap.navigation.crumbs(map)
-        return HStack(spacing: 8) {
-            ForEach(Array(crumbs.enumerated()), id: \.offset) { index, name in
-                if index > 0 {
-                    Icon(name: .chevronRight, size: 14).foregroundStyle(Palette.quietMark).accessibilityHidden(true)
-                }
-                if index == crumbs.count - 1 {
-                    Text(name)
-                        .font(.geist(size: 14, weight: .medium))
-                        .foregroundStyle(Palette.text)
-                        .lineLimit(1)
-                } else {
-                    Button {
-                        // The volume and All folders both lead to All folders.
-                        goTo(depth: max(0, index - 1))
-                    } label: {
-                        Text(name)
-                            .font(.geist(size: 14))
-                            .foregroundStyle(Palette.secondary())
-                            .lineLimit(1)
-                            .truncationMode(.middle)
-                    }
-                    .buttonStyle(.plain)
-                    .pointingHandCursor()
-                }
+        let crumbs = model.spaceMap.navigation.crumbList(map)
+        let middle = MapNavigation.collapse(crumbs, keepFirst: 2, keepLast: 2)
+        let tight = MapNavigation.collapse(crumbs, keepFirst: 1, keepLast: 1)
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                crumbRow(crumbs, hidden: [], tail: [])
+                Spacer(minLength: 12)
+                legend
             }
-            Spacer(minLength: 12)
-            HStack(spacing: 7) {
-                // 16 × 10, radius 3, text2 and text3 stripes (Map.html variant bold).
-                HatchFill(stripe: 3, strong: Palette.text2, soft: Palette.text3)
-                    .frame(width: 16, height: 10)
-                    .clipShape(RoundedRectangle(cornerRadius: 3, style: .continuous))
-                Text("Cleanable part")
-                    .font(.geist(size: 13))
+            HStack(spacing: 8) {
+                crumbRow(crumbs, hidden: [], tail: [])
+                Spacer(minLength: 0)
+            }
+            HStack(spacing: 8) {
+                crumbRow(middle.head, hidden: middle.hidden, tail: middle.tail)
+                Spacer(minLength: 0)
+            }
+            HStack(spacing: 8) {
+                crumbRow(tight.head, hidden: tight.hidden, tail: tight.tail)
+                Spacer(minLength: 0)
+            }
+        }
+    }
+
+    @ViewBuilder private func crumbRow(_ head: [MapNavigation.Crumb], hidden: [MapNavigation.Crumb],
+                                       tail: [MapNavigation.Crumb]) -> some View {
+        ForEach(Array(head.enumerated()), id: \.offset) { index, crumb in
+            if index > 0 { chevron }
+            crumbView(crumb, isVolume: index == 0)
+        }
+        if !hidden.isEmpty {
+            chevron
+            Menu {
+                ForEach(Array(hidden.enumerated()), id: \.offset) { _, crumb in
+                    Button(crumb.name) { goTo(depth: crumb.depth) }
+                }
+            } label: {
+                Text("…")
+                    .font(.geist(size: 14))
                     .foregroundStyle(Palette.secondary())
             }
+            .menuStyle(.button)
+            .buttonStyle(.plain)
+            .menuIndicator(.hidden)
             .fixedSize()
-            .accessibilityElement(children: .combine)
+            .pointingHandCursor()
+            .accessibilityLabel("Folders in between")
         }
+        ForEach(Array(tail.enumerated()), id: \.offset) { _, crumb in
+            chevron
+            crumbView(crumb, isVolume: false)
+        }
+    }
+
+    private var chevron: some View {
+        Icon(name: .chevronRight, size: 14).foregroundStyle(Palette.quietMark).accessibilityHidden(true)
+    }
+
+    /// The level shown now is plain text; every other part is a button to its level. The volume never shrinks.
+    @ViewBuilder private func crumbView(_ crumb: MapNavigation.Crumb, isVolume: Bool) -> some View {
+        if crumb.isCurrent {
+            Text(crumb.name)
+                .font(.geist(size: 14, weight: .medium))
+                .foregroundStyle(Palette.text)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .fixedSize(horizontal: isVolume, vertical: false)
+                .layoutPriority(isVolume ? 2 : 1)
+                .accessibilityAddTraits(.isHeader)
+        } else {
+            Button {
+                goTo(depth: crumb.depth)
+            } label: {
+                Text(crumb.name)
+                    .font(.geist(size: 14))
+                    .foregroundStyle(Palette.secondary())
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .padding(.vertical, 4)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .fixedSize(horizontal: isVolume, vertical: false)
+            .layoutPriority(isVolume ? 2 : 0)
+            .pointingHandCursor()
+            .accessibilityLabel("Go to \(crumb.name)")
+        }
+    }
+
+    private var legend: some View {
+        HStack(spacing: 7) {
+            // 16 × 10, radius 3, text2 and text3 stripes (Map.html variant bold).
+            HatchFill(stripe: 3, strong: Palette.text2, soft: Palette.text3)
+                .frame(width: 16, height: 10)
+                .clipShape(RoundedRectangle(cornerRadius: 3, style: .continuous))
+            Text("Cleanable part")
+                .font(.geist(size: 13))
+                .foregroundStyle(Palette.secondary())
+        }
+        .fixedSize()
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: Map
@@ -159,7 +230,7 @@ struct SpaceMapScreen: View {
             .opacity(levelOpacity)
             .id(levelID)
             // The map takes the keyboard as one control: the arrows move to the nearest tile that way, Return or
-            // Space opens it, Escape goes one level up (the cancel button above). Tab moves on to the detail panel.
+            // Space opens it, Escape goes one level up (BackGestureMonitor). Tab moves on to the detail panel.
             .focusableContainer()
             .focused($mapFocused)
             .onKeyPress(keys: [.upArrow, .downArrow, .leftArrow, .rightArrow]) { press in
@@ -215,9 +286,16 @@ struct SpaceMapScreen: View {
             return
         }
         zoomingID = tile.id
+        zoomToken &+= 1
+        let token = zoomToken, generation = model.spaceMap.navigation.generation
         withAnimation(.easeOut(duration: 0.25)) {
             zoomed = true
         } completion: {
+            // The level changed while it zoomed (back, the sidebar, a new map): stay where that left the user.
+            guard token == zoomToken, model.spaceMap.navigation.generation == generation else {
+                if token == zoomToken { zoomingID = nil; zoomed = false }
+                return
+            }
             levelOpacity = 0
             model.spaceMap.navigation.drill(into: tile, map)
             zoomingID = nil
@@ -235,6 +313,10 @@ struct SpaceMapScreen: View {
     }
 
     private func crossFade(_ change: @escaping () -> Void) {
+        // Any zoom still running is dropped.
+        zoomToken &+= 1
+        zoomingID = nil
+        zoomed = false
         levelOpacity = 0
         change()
         withAnimation(.easeInOut(duration: 0.2)) { levelOpacity = 1 }

@@ -112,7 +112,8 @@ extension AppModel {
     }
 
     /// Plans the selected matches with the scan's snapshot and the tool resolver, then shows Review in place of
-    /// Cleanable (the sidebar keeps Cleanable). Review first items start unticked.
+    /// Cleanable (the sidebar keeps Cleanable). Review first items arrive ticked exactly when the user ticked them in
+    /// Cleanable, in a row or in the detail panel.
     func startReview() {
         let items = cleanableItems
         let selected = CleanableList.selectedForReview(items.map(\.matched), selection: cleanableSelection)
@@ -122,7 +123,8 @@ extension AppModel {
         let now = Date()
         let included = Dictionary(items.filter(\.includedByYou).map { ($0.matched.result.path, $0.includedText(now: now)) },
                                   uniquingKeysWith: { first, _ in first })
-        review = ReviewModel(plan: plan, freeNow: freeSpace?.freeBytes ?? capacity?.availableForImportantUsageBytes ?? 0,
+        review = ReviewModel(plan: plan, tickedReview: ReviewModel.ticked(plan: plan, selection: selectionState.explicitTicks),
+                             freeNow: freeSpace?.freeBytes ?? capacity?.availableForImportantUsageBytes ?? 0,
                              totalBytes: freeSpace?.totalBytes ?? capacity?.totalBytes ?? 0, includedNotes: included)
         section = .cleanable
     }
@@ -150,11 +152,22 @@ extension AppModel {
         cleanableSelection = []
     }
 
-    /// Selects only this row's selectable matches (review ones too) and opens Review. Back restores the selection.
+    /// Selects only this row's ticked matches (all its selectable ones when none is ticked) and opens Review. Review
+    /// first parts the user ticked arrive ticked; with none ticked they arrive unticked. Back restores the selection.
     func cleanOnly(_ row: RuleRow) {
         guard !row.isDisabled else { return }
         selectionState.cleanOnly(row)
         startReview()
+    }
+
+    /// Select all in a Review group's header.
+    func selectAllReview(in kind: ReviewGroupKind) {
+        review?.selectAll(in: kind)
+    }
+
+    /// Deselect all in a Review group's header.
+    func deselectAllReview(in kind: ReviewGroupKind) {
+        review?.deselectAll(in: kind)
     }
 
     func toggleReviewItem(_ id: String) {

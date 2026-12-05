@@ -284,12 +284,74 @@ private struct Sandbox {
         #expect(model.review == nil)
     }
 
+    @Test func ticksCarryOverFromCleanableToReview() async throws {
+        let box = try Sandbox()
+        defer { box.remove() }
+        let model = try await scanned(box)
+        let downloads = try #require(model.cleanableItems.first { $0.rule.id == "downloads" })
+
+        // The defaults: Review first stays unticked (and is not even planned).
+        model.startReview()
+        #expect(model.review?.tickedReview.isEmpty == true)
+        model.closeReview()
+
+        // Ticked in the detail panel: it arrives ticked.
+        model.toggleSelection(downloads)
+        model.startReview()
+        #expect(model.review?.tickedReview == [downloads.id])
+        #expect(model.review?.itemsToClean.contains { $0.id == downloads.id } == true)
+
+        // Review's Select all and Deselect all change only Review.
+        model.deselectAllReview(in: .reviewFirst)
+        #expect(model.review?.tickedReview.isEmpty == true)
+        model.selectAllReview(in: .reviewFirst)
+        #expect(model.review?.tickedReview == [downloads.id])
+        model.closeReview()
+        #expect(model.cleanableSelection.contains(downloads.id))
+    }
+
+    @Test func cleanOnlyThisCarriesOnlyTheUsersTicks() async throws {
+        let box = try Sandbox()
+        defer { box.remove() }
+        let model = try await scanned(box)
+        let before = model.cleanableSelection
+        let row = try #require(model.cleanableRows.first { $0.rule.id == "downloads" })
+        let item = try #require(model.cleanableItems.first { $0.rule.id == "downloads" })
+
+        // Not ticked by the user: Review opens with it planned but unticked, and Clean stays off.
+        model.cleanOnly(row)
+        var review = try #require(model.review)
+        #expect(model.cleanableSelection == [item.id])
+        #expect(review.tickedReview.isEmpty)
+        #expect(!review.canClean)
+        model.startClean(plan: review.plan, emptyTrash: false)
+        #expect(model.cleaning == nil)
+
+        // Back puts the selection back.
+        model.closeReview()
+        #expect(model.cleanableSelection == before)
+
+        // Ticked by the user in the detail panel: it arrives ticked.
+        model.toggleSelection(item)
+        model.cleanOnly(row)
+        review = try #require(model.review)
+        #expect(review.tickedReview == [item.id])
+        #expect(review.itemsToClean.map(\.id) == [item.id])
+        #expect(review.canClean)
+        model.closeReview()
+        #expect(model.cleanableSelection == before.union([item.id]))
+    }
+
     @Test func aPlanOfOnlyUntickedReviewItemsIsNotRun() async throws {
         let box = try Sandbox()
         defer { box.remove() }
         let model = try await scanned(box)
-        model.cleanableSelection = [CleanableItem.id(ruleId: "downloads", path: "/Users/test/downloads")]
+        let downloads = CleanableItem.id(ruleId: "downloads", path: "/Users/test/downloads")
+        model.cleanableSelection = [downloads]
         model.startReview()
+        // Ticked in Cleanable, so ticked in Review; the user unticks it there.
+        #expect(model.review?.tickedReview == [downloads])
+        model.deselectAllReview(in: .reviewFirst)
         let review = try #require(model.review)
         #expect(review.tickedReview.isEmpty)
         model.startClean(plan: review.plan, emptyTrash: false)

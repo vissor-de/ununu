@@ -2,6 +2,15 @@
 
 All notable changes to Ununu are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Ununu uses [semantic versioning](https://semver.org/spec/v2.0.0.html). The rule library has its own version in `rules/rules.json`.
 
+## [1.0.1], unreleased
+
+### Fixed
+
+- Buttons never wrap. Every button label stays on one line. When the window is narrow, Cleanable's bottom bar drops the "Review first items are ticked one by one" hint first, then moves Select all and Deselect all into a menu on the selected count. The count, the total and Review and clean always show in full, down to the smallest window (1100 × 700).
+- Select all and Deselect all in Review. The Review first group has both buttons in its header, in place of "tick each one". The total, the Free after bar and the Clean button update at once. VoiceOver says "Select all review first items" and "Deselect all review first items".
+- Ticks carry over from Cleanable to Review. Whatever is ticked in Cleanable arrives ticked in Review, including single folders or files ticked in the detail panel, and nothing else is ticked. Review first items stay unticked in Cleanable until you tick them. "Clean only this" opens Review with exactly that item's ticked parts, or the whole item when none of its parts is ticked; its Review first parts arrive ticked only if you ticked them.
+- Going back on the Space map works every way, from any depth: the path buttons, Escape, the mouse back button, the trackpad swipe, and Space map in the sidebar, which goes back to the top. One click on the folder you just left no longer opens it again, and the path line always fits, with "Macintosh HD" always shown. A new scan keeps you on the same level, or moves you to the nearest parent when that folder is gone.
+
 ## [1.0.0] - 2026-12-05
 
 The first version.
@@ -28,4 +37,5 @@ The first version.
 - Runs on macOS 14 or later. Free software under GPL-3.0-or-later.
 - No network calls. Rule updates and app updates arrive with a later version.
 
+[1.0.1]: https://github.com/vissor-de/ununu/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/vissor-de/ununu/releases/tag/v1.0.0

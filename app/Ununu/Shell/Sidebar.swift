@@ -68,6 +68,7 @@ private struct SidebarRow: View {
                 Icon(name: section.icon, size: 17)
                     .foregroundStyle(Palette.primaryOrSecondary(isSelected, on: .sidebar))
                 Text(section.title)
+                    .oneLineLabel()
                     .font(.geist(size: 13, weight: .medium))
                     .foregroundStyle(Palette.text)
                 Spacer(minLength: 0)

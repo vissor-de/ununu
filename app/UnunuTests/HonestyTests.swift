@@ -93,9 +93,9 @@ import UnunuRules
         #expect(AppVersion.sidebarText(["CFBundleShortVersionString": "2.3.4"]) == "v2.3.4")
     }
 
-    @Test func projectIsVersionOneZeroZero() throws {
+    @Test func projectIsVersionOneZeroOne() throws {
         let yml = try String(contentsOf: ItemIconTests.repo.appendingPathComponent("app/project.yml"), encoding: .utf8)
-        #expect(yml.contains(#"MARKETING_VERSION: "1.0.0""#))
-        #expect(yml.contains(#"CURRENT_PROJECT_VERSION: "1""#))
+        #expect(yml.contains(#"MARKETING_VERSION: "1.0.1""#))
+        #expect(yml.contains(#"CURRENT_PROJECT_VERSION: "2""#))
     }
 }

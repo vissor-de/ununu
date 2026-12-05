@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "neverLeftover": [],
+  "publisher": "Ununu",
+  "rules": [
+    {
+      "id": "user-logs",
+      "name": "User logs",
+      "category": "system",
+      "explain": "Explanation of user-logs.",
+      "after": "What happens after removing user-logs.",
+      "safety": "safe",
+      "stage": 4,
+      "source": "Test fixture for user-logs.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Logs"
+        ],
+        "caseSensitive": false
+      },
+      "action": {
+        "preferred": {
+          "type": "trash",
+          "speed": "fast"
+        }
+      },
+      "color": "red",
+      "inUse": {
+        "processes": [],
+        "futureField": 1
+      }
+    },
+    {
+      "id": "claude-vm-bundles",
+      "name": "Claude vm bundles",
+      "category": "ai-tools",
+      "explain": "Explanation of claude-vm-bundles.",
+      "after": "What happens after removing claude-vm-bundles.",
+      "safety": "review",
+      "stage": 3,
+      "source": "Test fixture for claude-vm-bundles.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Application Support/Claude/vm_bundles"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      },
+      "inUse": {
+        "bundleIds": [
+          "com.anthropic.claudefordesktop"
+        ]
+      }
+    }
+  ]
+}

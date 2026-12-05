@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ununu settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 860px; box-sizing: border-box; background: {{t.canvas}}; display: flex; align-items: center; justify-content: center; font-family: 'Geist', -apple-system, sans-serif; color: {{t.text}}; --window: {{t.window}}; --raised: {{t.raised}}; --selected: {{t.selected}}; --line: {{t.line}}; --line2: {{t.line2}}; --text: {{t.text}}; --text2: {{t.text2}}; --text3: {{t.text3}}; --accent: {{t.accent}}; --onAccent: {{t.onAccent}}">
+<div style="width: 720px; height: 640px; box-sizing: border-box; border-radius: 18px; border: 1px solid var(--line2); background: var(--window); display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 18px 18px 0"><span style="display: flex; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 6px; background: #FF5F57"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #FEBC2E"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #28C840"></span></span><span style="flex-grow: 1; text-align: center; font-size: 13px; font-weight: 600; margin-right: 52px">Scanning</span></div>
+<div style="display: flex; justify-content: center; gap: 4px; padding: 6px 20px 14px; border-bottom: 1px solid var(--line)">
+<sc-for list="{{ tabs }}" as="b" hint-placeholder-count="5">
+<a href="#" style="width: 88px; height: 56px; box-sizing: border-box; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: {{b.fg}}; background: {{b.bg}}; font-size: 12px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.d}}"></path></svg>{{b.n}}</a>
+</sc-for>
+</div>
+<div style="flex-grow: 1; padding: 28px 48px 32px; display: flex; flex-direction: column; gap: 28px; background: var(--window)">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 500">Project folders</h2><span style="font-size: 13px; color: var(--text2)">Where Ununu looks for code projects</span></div>
+<div style="box-sizing: border-box; border-radius: 14px; border: 1px solid var(--line)">
+<sc-for list="{{ folders }}" as="f" hint-placeholder-count="3">
+<div style="height: 52px; padding: 0 8px 0 16px; display: flex; align-items: center; gap: 12px; border-top: {{f.border}}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: {{f.c}}"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"></path></svg>
+<span style="flex-grow: 1; font-size: 14px">{{f.p}}</span>
+<button aria-label="Remove {{f.p}}" style="width: 32px; height: 32px; border: none; border-radius: 16px; background: none; color: var(--text3); display: flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12 M6 6l12 12"></path></svg></button>
+</div>
+</sc-for>
+</div>
+<button style="align-self: flex-start; height: 32px; box-sizing: border-box; padding: 0 14px 0 10px; border-radius: 16px; border: 1px solid var(--line2); background: var(--raised); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14 M5 12l14 0"></path></svg>Add folder</button>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 3px"><h2 style="margin: 0; font-size: 15px; font-weight: 500">Unused after</h2><span style="font-size: 13px; color: var(--text2)">Projects untouched this long count as stale</span></div>
+<div style="height: 32px; box-sizing: border-box; padding: 3px; border-radius: 16px; background: var(--selected); display: flex; gap: 2px">
+<button style="padding: 0 14px; border: none; border-radius: 13px; background: none; color: var(--text2); font-family: inherit; font-size: 13px; font-weight: 500; white-space: nowrap">7 days</button>
+<button style="padding: 0 14px; border: none; border-radius: 13px; background: var(--raised); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 500; white-space: nowrap">14 days</button>
+<button style="padding: 0 14px; border: none; border-radius: 13px; background: none; color: var(--text2); font-family: inherit; font-size: 13px; font-weight: 500; white-space: nowrap">30 days</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 500">Never touch</h2><span style="font-size: 13px; color: var(--text2)">Skipped in every scan</span></div>
+<div style="box-sizing: border-box; border-radius: 14px; border: 1px solid var(--line)">
+<div style="height: 52px; padding: 0 8px 0 16px; display: flex; align-items: center; gap: 12px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--text2)"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6 M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0 M8 11v-4a4 4 0 1 1 8 0v4"></path></svg>
+<span style="flex-grow: 1; font-size: 14px">~/Desktop/Client archive</span>
+<button aria-label="Remove ~/Desktop/Client archive" style="width: 32px; height: 32px; border: none; border-radius: 16px; background: none; color: var(--text3); display: flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12 M6 6l12 12"></path></svg></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+renderVals() {
+const dark = this.props.dark ?? false;
+const t = dark ? {
+canvas: '#141413', window: '#1F1E1D', side: '#1A1918', surface: '#262624', raised: '#2B2A27', selected: 'rgba(255,255,255,0.07)', line: '#2E2D2A', line2: '#3A3935',
+text: '#F5F4EF', text2: '#A6A39A', text3: '#6E6C66', accent: '#989EFA', onAccent: '#1C1F27', used: '#D9D7CF', free: '#3B4349'
+} : {
+canvas: '#EFEFF2', window: '#FFFFFF', side: '#F7F7F9', surface: '#F7F8FB', raised: '#FFFFFF', selected: 'rgba(28,31,39,0.06)', line: '#ECECF0', line2: '#E2E3E8',
+text: '#1C1F27', text2: '#71737D', text3: '#A2A4AD', accent: '#8C93F8', onAccent: '#1C1F27', used: '#1C1F27', free: '#BBDEF7'
+};
+t.grad = dark
+? '#1F1E1D'
+: 'radial-gradient(55% 60% at 0% 40%, rgba(209,235,250,0.80) 0%, rgba(209,235,250,0) 70%), radial-gradient(50% 55% at 100% 0%, rgba(140,147,248,0.24) 0%, rgba(140,147,248,0) 70%), radial-gradient(40% 45% at 100% 100%, rgba(255,176,135,0.18) 0%, rgba(255,176,135,0) 70%), #FBFBFD';
+const sysBlue = dark ? '#0A84FF' : '#007AFF';
+const tabsRaw = [
+['General', 'M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065 M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0'],
+['Scanning', 'M8 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0 M16 16l-2.5 -2.5 M3 7v-2a2 2 0 0 1 2 -2h2 M3 17v2a2 2 0 0 0 2 2h2 M17 3h2a2 2 0 0 1 2 2v2 M17 21h2a2 2 0 0 0 2 -2v-2', true],
+['Rules', 'M3.5 5.5l1.5 1.5l2.5 -2.5 M3.5 11.5l1.5 1.5l2.5 -2.5 M3.5 17.5l1.5 1.5l2.5 -2.5 M11 6l9 0 M11 12l9 0 M11 18l9 0'],
+['Access', 'M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6 M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0 M8 11v-4a4 4 0 1 1 8 0v4'],
+['About', 'M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0 M12 9h.01 M11 12h1v4h1']
+];
+const tabs = tabsRaw.map(b => ({ n: b[0], d: b[1], bg: b[2] ? t.selected : 'transparent', fg: b[2] ? t.text : t.text2 }));
+const folders = ['~/Desktop', '~/Documents', '~/Developer'].map((p, i) => ({ p, c: sysBlue, border: i === 0 ? 'none' : '1px solid var(--line)' }));
+return { t, tabs, folders };
+}
+}
+</script>
+</body>
+</html>

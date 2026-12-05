@@ -1,0 +1,7 @@
+# Security problems: GitHub lists "Report a vulnerability" here once private vulnerability reporting is on.
+# Never use a public issue for them. See SECURITY.md.
+blank_issues_enabled: false
+contact_links:
+  - name: Help with installing
+    url: https://ununu.app/open
+    about: How to open Ununu the first time.

@@ -1,0 +1,2049 @@
+{
+  "version": "0.3.1",
+  "neverLeftover": [
+    "Autodesk",
+    "com.autodesk.fusion360",
+    "CrashReporter",
+    "Google",
+    "com.google.Keystone",
+    "Microsoft",
+    "com.microsoft.autoupdate2"
+  ],
+  "rules": [
+    {
+      "id": "npm-cache",
+      "name": "npm cache",
+      "category": "developer",
+      "explain": "Packages npm downloaded before, kept so later installs are faster.",
+      "after": "npm downloads packages again when a project needs them, so the next install may take longer.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "https://docs.npmjs.com/cli/commands/npm-cache",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "npm"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.npm/_cacache"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "command",
+          "run": [
+            "npm",
+            "cache",
+            "clean",
+            "--force"
+          ]
+        },
+        "fallback": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "pnpm-store",
+      "name": "pnpm store",
+      "category": "developer",
+      "explain": "The store of the pnpm version you use now, where it keeps every package your projects link to. Cleaning it frees the most after stale node_modules folders are removed, because then fewer projects still use its packages.",
+      "after": "pnpm removes only packages no project uses. Projects that need one again download it on their next install.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "https://pnpm.io/settings/store#storedir",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "pnpm"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/pnpm/store/*"
+        ],
+        "select": "newest"
+      },
+      "action": {
+        "preferred": {
+          "type": "command",
+          "run": [
+            "pnpm",
+            "store",
+            "prune"
+          ]
+        },
+        "fallback": {
+          "type": "none"
+        }
+      }
+    },
+    {
+      "id": "yarn-cache",
+      "name": "Yarn cache",
+      "category": "developer",
+      "explain": "Packages Yarn 1 (Classic) downloaded before, kept so later installs are faster.",
+      "after": "Yarn downloads packages again when a project needs them, so the next install may take longer.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "https://classic.yarnpkg.com/en/docs/cli/cache",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "yarn"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/Yarn"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "command",
+          "run": [
+            "yarn",
+            "cache",
+            "clean"
+          ]
+        },
+        "fallback": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "yarn-berry-cache",
+      "name": "Yarn Berry cache",
+      "category": "developer",
+      "explain": "Packages Yarn 2 and later (Berry) downloaded into its shared cache, kept so later installs are faster.",
+      "after": "Yarn downloads packages again when a project needs them, so the next install may take longer.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "https://yarnpkg.com/configuration/yarnrc#enableGlobalCache",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "yarn"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.yarn/berry/cache"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "bun-cache",
+      "name": "Bun cache",
+      "category": "developer",
+      "explain": "Packages Bun downloaded before, kept so later installs are faster.",
+      "after": "Bun downloads packages again when a project needs them, so the next install may take longer.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "https://bun.sh/docs/install/cache",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "bun"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.bun/install/cache"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "command",
+          "run": [
+            "bun",
+            "pm",
+            "cache",
+            "rm"
+          ]
+        },
+        "fallback": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "pip-cache",
+      "name": "pip cache",
+      "category": "developer",
+      "explain": "Python packages pip downloaded or built before, kept so later installs are faster.",
+      "after": "pip downloads packages again when you install them, so the next install may take longer.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "https://pip.pypa.io/en/stable/cli/pip_cache/",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "pip",
+          "pip3"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/pip"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "command",
+          "run": [
+            "pip3",
+            "cache",
+            "purge"
+          ]
+        },
+        "fallback": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "uv-cache",
+      "name": "uv cache",
+      "category": "developer",
+      "explain": "Python packages uv downloaded before, kept so later installs are faster.",
+      "after": "uv downloads packages again when a project needs them, so the next install may take longer.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "https://docs.astral.sh/uv/concepts/cache/",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "uv"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.cache/uv"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "cargo-registry-cache",
+      "name": "Cargo download cache",
+      "category": "developer",
+      "explain": "Rust crates Cargo downloaded before, kept as compressed files.",
+      "after": "Cargo downloads crates again when a project needs them, so the next build may take longer.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "https://doc.rust-lang.org/cargo/guide/cargo-home.html",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "cargo"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.cargo/registry/cache"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "go-build-cache",
+      "name": "Go build cache",
+      "category": "developer",
+      "explain": "Compiled pieces Go keeps so later builds are faster.",
+      "after": "Go rebuilds what it needs, so the next build of each project takes longer.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "https://pkg.go.dev/cmd/go#hdr-Build_and_test_caching",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "go"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/go-build"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "cocoapods-cache",
+      "name": "CocoaPods cache",
+      "category": "developer",
+      "explain": "Pods CocoaPods downloaded before, kept so later installs are faster.",
+      "after": "CocoaPods downloads pods again when a project needs them, so the next pod install may take longer.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "https://guides.cocoapods.org/terminal/commands.html#pod_cache_clean",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "pod"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/CocoaPods"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "command",
+          "run": [
+            "pod",
+            "cache",
+            "clean",
+            "--all"
+          ]
+        },
+        "fallback": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "gradle-caches",
+      "name": "Gradle caches",
+      "category": "developer",
+      "explain": "Dependencies and build pieces Gradle downloaded or built before.",
+      "after": "Gradle downloads and builds them again, so the next build of each project takes longer.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "https://docs.gradle.org/current/userguide/directory_layout.html",
+      "minSize": 200000000,
+      "inUse": {
+        "processes": [
+          "gradle",
+          "gradlew",
+          "java"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.gradle/caches"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "homebrew-cache",
+      "name": "Homebrew cache",
+      "category": "developer",
+      "explain": "Files Homebrew downloaded for installs and upgrades (bottles, casks and its package index), kept in its cache folder.",
+      "after": "The cache folder goes to the Trash. Installed tools, their versions and their dependencies stay exactly as they are. Homebrew downloads files again the next time it installs or upgrades something.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "https://docs.brew.sh/FAQ",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "brew"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/Homebrew"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "node-gyp-cache",
+      "name": "Node.js headers for native packages",
+      "category": "developer",
+      "explain": "Node.js header files node-gyp downloaded to build native packages.",
+      "after": "node-gyp downloads them again the next time a native package is built.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "https://github.com/nodejs/node-gyp#readme",
+      "minSize": 50000000,
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/node-gyp"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "electron-cache",
+      "name": "Electron downloads",
+      "category": "developer",
+      "explain": "Electron versions downloaded by projects and electron-builder.",
+      "after": "They are downloaded again the next time a project needs them.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "https://www.electronjs.org/docs/latest/tutorial/installation#cache",
+      "minSize": 100000000,
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/electron",
+          "~/Library/Caches/electron-builder"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "typescript-cache",
+      "name": "TypeScript cache",
+      "category": "developer",
+      "explain": "Type definitions the TypeScript language service downloaded for your editor.",
+      "after": "Your editor downloads them again when it needs them.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 50000000,
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/typescript"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "playwright-browsers",
+      "name": "Playwright browsers",
+      "category": "developer",
+      "explain": "Browsers Playwright downloaded to run tests.",
+      "after": "Tests that use Playwright need the browsers again before they run.",
+      "safety": "rebuildable",
+      "stage": 2,
+      "source": "https://playwright.dev/docs/browsers",
+      "regenerate": "npx playwright install",
+      "minSize": 200000000,
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/ms-playwright"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "delete"
+        }
+      }
+    },
+    {
+      "id": "puppeteer-browsers",
+      "name": "Puppeteer browsers",
+      "category": "developer",
+      "explain": "Browsers Puppeteer downloaded to run scripts and tests.",
+      "after": "Scripts that use Puppeteer need the browser again before they run.",
+      "safety": "rebuildable",
+      "stage": 2,
+      "source": "https://pptr.dev/guides/configuration",
+      "regenerate": "npx puppeteer browsers install",
+      "minSize": 200000000,
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.cache/puppeteer"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "delete"
+        }
+      }
+    },
+    {
+      "id": "stale-node-modules",
+      "name": "node_modules in old projects",
+      "category": "developer",
+      "explain": "Packages installed for one project that has not changed in a while.",
+      "after": "The project needs an install before it runs again.",
+      "safety": "rebuildable",
+      "stage": 1,
+      "source": "https://docs.npmjs.com/cli/configuring-npm/folders",
+      "regenerate": "npm install (or pnpm install, yarn)",
+      "minSize": 10000000,
+      "inUse": {
+        "staleDays": 14
+      },
+      "match": {
+        "type": "dirname",
+        "names": [
+          "node_modules"
+        ],
+        "withinMarker": [
+          "package.json"
+        ],
+        "roots": "projects"
+      },
+      "action": {
+        "preferred": {
+          "type": "delete"
+        }
+      }
+    },
+    {
+      "id": "stale-next-build",
+      "name": "Next.js build output in old projects",
+      "category": "developer",
+      "explain": "The .next folder Next.js writes when it builds or runs a project.",
+      "after": "Next.js writes it again on the next build or dev run.",
+      "safety": "rebuildable",
+      "stage": 1,
+      "source": "https://nextjs.org/docs/app/api-reference/config/next-config-js/distDir",
+      "regenerate": "npm run build",
+      "minSize": 10000000,
+      "inUse": {
+        "staleDays": 14
+      },
+      "match": {
+        "type": "dirname",
+        "names": [
+          ".next"
+        ],
+        "withinMarker": [
+          "package.json"
+        ],
+        "roots": "projects"
+      },
+      "action": {
+        "preferred": {
+          "type": "delete"
+        }
+      }
+    },
+    {
+      "id": "stale-js-build-caches",
+      "name": "JavaScript build caches in old projects",
+      "category": "developer",
+      "explain": "Cache folders of Turborepo, SvelteKit, Nuxt, Parcel and Angular in a project.",
+      "after": "The tool writes them again on the next build, which may take a bit longer.",
+      "safety": "rebuildable",
+      "stage": 1,
+      "source": "Observed on a real Mac, Dec 2026",
+      "regenerate": "Build the project again",
+      "minSize": 10000000,
+      "inUse": {
+        "staleDays": 14
+      },
+      "match": {
+        "type": "dirname",
+        "names": [
+          ".turbo",
+          ".svelte-kit",
+          ".nuxt",
+          ".parcel-cache",
+          ".angular"
+        ],
+        "withinMarker": [
+          "package.json"
+        ],
+        "roots": "projects"
+      },
+      "action": {
+        "preferred": {
+          "type": "delete"
+        }
+      }
+    },
+    {
+      "id": "stale-rust-target",
+      "name": "Rust build output in old projects",
+      "category": "developer",
+      "explain": "The target folder Cargo writes when it builds a project.",
+      "after": "Cargo builds the project from scratch next time, which takes longer.",
+      "safety": "rebuildable",
+      "stage": 1,
+      "source": "https://doc.rust-lang.org/cargo/reference/build-cache.html",
+      "regenerate": "cargo build",
+      "minSize": 50000000,
+      "inUse": {
+        "staleDays": 14
+      },
+      "match": {
+        "type": "dirname",
+        "names": [
+          "target"
+        ],
+        "withinMarker": [
+          "Cargo.toml"
+        ],
+        "roots": "projects"
+      },
+      "action": {
+        "preferred": {
+          "type": "delete"
+        }
+      }
+    },
+    {
+      "id": "stale-gradle-build",
+      "name": "Gradle build output in old projects",
+      "category": "developer",
+      "explain": "The build and .gradle folders Gradle writes in a project.",
+      "after": "Gradle builds the project again next time, which takes longer.",
+      "safety": "rebuildable",
+      "stage": 1,
+      "source": "https://docs.gradle.org/current/userguide/directory_layout.html",
+      "regenerate": "./gradlew build",
+      "minSize": 50000000,
+      "inUse": {
+        "staleDays": 14
+      },
+      "match": {
+        "type": "dirname",
+        "names": [
+          "build",
+          ".gradle"
+        ],
+        "withinMarker": [
+          "build.gradle",
+          "build.gradle.kts",
+          "settings.gradle",
+          "settings.gradle.kts"
+        ],
+        "roots": "projects"
+      },
+      "action": {
+        "preferred": {
+          "type": "delete"
+        }
+      }
+    },
+    {
+      "id": "stale-python-venv",
+      "name": "Python environments in old projects",
+      "category": "developer",
+      "explain": "A virtual environment with the Python packages one project installed.",
+      "after": "The project needs its environment created and its packages installed again before it runs.",
+      "safety": "review",
+      "stage": 1,
+      "source": "https://docs.python.org/3/library/venv.html",
+      "minSize": 50000000,
+      "inUse": {
+        "staleDays": 30
+      },
+      "match": {
+        "type": "dirname",
+        "names": [
+          ".venv",
+          "venv"
+        ],
+        "withinMarker": [
+          "pyproject.toml",
+          "requirements.txt",
+          "setup.py",
+          "Pipfile"
+        ],
+        "roots": "projects"
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "xcode-deriveddata",
+      "name": "Xcode DerivedData",
+      "category": "developer",
+      "explain": "Build results and indexes Xcode keeps for each project.",
+      "after": "Xcode builds and indexes the project again the next time you open it.",
+      "safety": "rebuildable",
+      "stage": 2,
+      "source": "https://developer.apple.com/documentation/xcode/build-system",
+      "regenerate": "Build the project in Xcode again",
+      "minSize": 50000000,
+      "inUse": {
+        "processes": [
+          "xcodebuild"
+        ],
+        "bundleIds": [
+          "com.apple.dt.Xcode"
+        ],
+        "staleDays": 7
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Developer/Xcode/DerivedData/*"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "delete"
+        }
+      }
+    },
+    {
+      "id": "xcode-archives",
+      "name": "Xcode archives",
+      "category": "developer",
+      "explain": "Builds of your apps that Xcode archived for release. They are needed to read crash reports of apps you already shipped.",
+      "after": "You can no longer read crash reports or upload symbols for those builds.",
+      "safety": "review",
+      "stage": 4,
+      "source": "https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases",
+      "minSize": 50000000,
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Developer/Xcode/Archives/*"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "xcode-device-support",
+      "name": "Xcode device support",
+      "category": "developer",
+      "explain": "Debugging files Xcode copied from each device and system version you connected.",
+      "after": "Xcode copies them again the next time you debug on that device, which takes a few minutes.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 100000000,
+      "inUse": {
+        "bundleIds": [
+          "com.apple.dt.Xcode"
+        ],
+        "staleDays": 30
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Developer/Xcode/iOS DeviceSupport/*",
+          "~/Library/Developer/Xcode/watchOS DeviceSupport/*",
+          "~/Library/Developer/Xcode/tvOS DeviceSupport/*",
+          "~/Library/Developer/Xcode/visionOS DeviceSupport/*"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "coresimulator-caches",
+      "name": "Simulator caches",
+      "category": "developer",
+      "explain": "Caches the iOS Simulator keeps for the devices it runs.",
+      "after": "The Simulator writes them again when it needs them.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "Simulator"
+        ],
+        "bundleIds": [
+          "com.apple.iphonesimulator"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Developer/CoreSimulator/Caches"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "swiftpm-cache",
+      "name": "Swift Package Manager cache",
+      "category": "developer",
+      "explain": "Swift packages downloaded before, kept so later builds are faster.",
+      "after": "Packages are downloaded again when a project needs them.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "https://www.swift.org/documentation/package-manager/",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "swift-build",
+          "swift-package"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/org.swift.swiftpm"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "simulator-runtimes",
+      "name": "Older simulator runtimes",
+      "category": "developer",
+      "explain": "Older simulator runtimes Xcode downloaded. The newest runtime for each platform, and for each device that needs a runtime of its own, and any runtime in use are always kept.",
+      "after": "Simulators for those system versions are no longer available until you download the runtime again in Xcode.",
+      "safety": "review",
+      "stage": 4,
+      "source": "https://developer.apple.com/documentation/xcode/installing-additional-simulator-runtimes",
+      "minSize": 0,
+      "match": {
+        "type": "path",
+        "paths": [
+          "/System/Library/AssetsV2/com_apple_MobileAsset_*SimulatorRuntime/*.asset"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "command",
+          "run": [
+            "xcrun",
+            "simctl",
+            "runtime",
+            "delete",
+            "{runtimeIdentifier}"
+          ]
+        },
+        "fallback": {
+          "type": "none"
+        }
+      }
+    },
+    {
+      "id": "vscode-caches",
+      "name": "VS Code caches",
+      "category": "developer",
+      "explain": "Caches VS Code keeps for its windows, extensions and updates.",
+      "after": "VS Code writes them again when it needs them. It may start a bit slower the first time.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 50000000,
+      "inUse": {
+        "bundleIds": [
+          "com.microsoft.VSCode"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Application Support/Code/Cache",
+          "~/Library/Application Support/Code/CachedData",
+          "~/Library/Application Support/Code/CachedExtensionVSIXs"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "cursor-caches",
+      "name": "Cursor caches",
+      "category": "developer",
+      "explain": "Caches Cursor keeps for its windows, extensions and updates.",
+      "after": "Cursor writes them again when it needs them. It may start a bit slower the first time.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 50000000,
+      "inUse": {
+        "bundleIds": [
+          "com.todesktop.230313mzl4w4u92"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Application Support/Cursor/Cache",
+          "~/Library/Application Support/Cursor/CachedData",
+          "~/Library/Application Support/Cursor/CachedExtensionVSIXs"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "jetbrains-caches",
+      "name": "JetBrains IDE caches",
+      "category": "developer",
+      "explain": "Indexes and caches of JetBrains IDEs such as IntelliJ IDEA, WebStorm and PyCharm: the caches, index, compile-server and jcef_cache folders of each IDE version. Local History, which can hold edits you have not committed, is never included.",
+      "after": "The IDE indexes your projects again the next time you open them, which takes a while. Local History, settings and plugins stay.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "idea",
+          "webstorm",
+          "pycharm",
+          "rustrover",
+          "goland",
+          "clion",
+          "phpstorm",
+          "rider",
+          "datagrip"
+        ],
+        "bundleIds": [
+          "com.jetbrains.*"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/JetBrains/*/caches",
+          "~/Library/Caches/JetBrains/*/index",
+          "~/Library/Caches/JetBrains/*/compile-server",
+          "~/Library/Caches/JetBrains/*/jcef_cache"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "jetbrains-project-data",
+      "name": "JetBrains IDE project data",
+      "category": "developer",
+      "explain": "Data JetBrains IDEs keep about your projects besides caches: the version control log index (vcs-log), imported Gradle and Maven project models (external_build_system) and per-project data (projects). Local History is never included.",
+      "after": "The IDE builds this again from your projects, which can take a long time: it imports Gradle and Maven projects again and indexes the version control history again. Local History, settings and plugins stay.",
+      "safety": "review",
+      "stage": 3,
+      "source": "https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "idea",
+          "webstorm",
+          "pycharm",
+          "rustrover",
+          "goland",
+          "clion",
+          "phpstorm",
+          "rider",
+          "datagrip"
+        ],
+        "bundleIds": [
+          "com.jetbrains.*"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/JetBrains/*/vcs-log",
+          "~/Library/Caches/JetBrains/*/external_build_system",
+          "~/Library/Caches/JetBrains/*/projects"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "docker-data",
+      "name": "Docker data",
+      "category": "developer",
+      "explain": "Docker's disk image, which holds its images, containers, volumes and build cache. Ununu only asks Docker to remove build cache that no image refers to any more (dangling build cache). The size shown is the whole disk image, so far less is usually freed, and the disk image shrinks only after Docker compacts it.",
+      "after": "Dangling build cache is gone, so some image builds take longer. Images, containers, volumes and everything saved in them stay.",
+      "safety": "review",
+      "stage": 4,
+      "source": "https://docs.docker.com/reference/cli/docker/builder/prune/",
+      "minSize": 1000000000,
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Containers/com.docker.docker/Data/vms"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "command",
+          "run": [
+            "docker",
+            "builder",
+            "prune",
+            "--force"
+          ],
+          "requiresRunning": [
+            "com.docker.backend"
+          ]
+        },
+        "fallback": {
+          "type": "none"
+        }
+      }
+    },
+    {
+      "id": "rustup-toolchains",
+      "name": "Rust toolchains",
+      "category": "developer",
+      "explain": "Rust compiler versions rustup installed.",
+      "after": "Projects that use a removed version need it installed again with rustup. If you remove the default toolchain, cargo and rustc stop working until you set another one with rustup default.",
+      "safety": "review",
+      "stage": 4,
+      "source": "https://rust-lang.github.io/rustup/concepts/toolchains.html",
+      "minSize": 200000000,
+      "inUse": {
+        "processes": [
+          "cargo",
+          "rustc"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.rustup/toolchains/*"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "android-system-images",
+      "name": "Android system images",
+      "category": "developer",
+      "explain": "System images the Android SDK downloaded for emulators.",
+      "after": "Emulators that use a removed image do not start until you download it again.",
+      "safety": "review",
+      "stage": 4,
+      "source": "https://developer.android.com/tools/sdkmanager",
+      "minSize": 500000000,
+      "inUse": {
+        "processes": [
+          "qemu-system-aarch64",
+          "emulator"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Android/sdk/system-images/*/*"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "android-emulators",
+      "name": "Android emulators",
+      "category": "developer",
+      "explain": "Android virtual devices with their saved data.",
+      "after": "The emulator and everything saved on it are gone. Its small settings file (the .ini file of the same name in ~/.android/avd) stays, so Android Studio's Device Manager may still list it: delete it there. You can create a new one in Android Studio.",
+      "safety": "review",
+      "stage": 4,
+      "source": "https://developer.android.com/studio/run/managing-avds",
+      "minSize": 500000000,
+      "inUse": {
+        "processes": [
+          "qemu-system-aarch64",
+          "emulator"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.android/avd/*.avd"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "ollama-models",
+      "name": "Ollama models",
+      "category": "ai-tools",
+      "explain": "Language models Ollama downloaded to run on this Mac.",
+      "after": "Ollama downloads a model again the next time you run it. Models you made yourself (ollama create) or imported from a file cannot be downloaded again.",
+      "safety": "review",
+      "stage": 4,
+      "source": "https://docs.ollama.com/faq",
+      "minSize": 1000000000,
+      "inUse": {
+        "processes": [
+          "ollama"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.ollama/models"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "lmstudio-models",
+      "name": "LM Studio models",
+      "category": "ai-tools",
+      "explain": "Language models LM Studio downloaded to run on this Mac.",
+      "after": "You download a model again in LM Studio before you can use it. Models you imported from a file cannot be downloaded again.",
+      "safety": "review",
+      "stage": 4,
+      "source": "https://lmstudio.ai/docs/app/advanced/import-model",
+      "minSize": 1000000000,
+      "inUse": {
+        "bundleIds": [
+          "ai.elementlabs.lmstudio"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.lmstudio/models",
+          "~/.cache/lm-studio/models"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "huggingface-cache",
+      "name": "Hugging Face cache",
+      "category": "ai-tools",
+      "explain": "Models and datasets downloaded through Hugging Face libraries.",
+      "after": "Scripts download them again the next time they need them.",
+      "safety": "review",
+      "stage": 4,
+      "source": "https://huggingface.co/docs/huggingface_hub/guides/manage-cache",
+      "minSize": 500000000,
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.cache/huggingface/hub"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "claude-vm-bundles",
+      "name": "Claude VM bundles",
+      "category": "ai-tools",
+      "explain": "Bundles the Claude app downloads to run tasks on this Mac.",
+      "after": "Claude downloads a bundle again the next time it needs one.",
+      "safety": "review",
+      "stage": 4,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 500000000,
+      "inUse": {
+        "processes": [
+          "claude"
+        ],
+        "bundleIds": [
+          "com.anthropic.claudefordesktop"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Application Support/Claude/vm_bundles"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "ai-app-updater-caches",
+      "name": "App updater caches",
+      "category": "apps",
+      "explain": "Update downloads apps keep in Caches folders ending in -updater.",
+      "after": "The app downloads its next update again when it needs it. A cache changed in the last 3 days, or while an app's updater runs, is left alone.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 50000000,
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/*-updater"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      },
+      "inUse": {
+        "processes": [
+          "ShipIt"
+        ],
+        "staleDays": 3
+      }
+    },
+    {
+      "id": "pnpm-old-stores",
+      "name": "Old pnpm stores",
+      "category": "developer",
+      "explain": "Stores left by older pnpm versions. The pnpm you use now no longer uses them.",
+      "after": "Projects that still use an older pnpm download their packages again on the next install.",
+      "safety": "rebuildable",
+      "stage": 2,
+      "source": "https://pnpm.io/cli/store",
+      "regenerate": "pnpm install in projects that still use an older pnpm",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "pnpm"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/pnpm/store/*",
+          "~/.pnpm-store/*",
+          "~/.local/share/pnpm/store/*"
+        ],
+        "select": "allButNewest"
+      },
+      "action": {
+        "preferred": {
+          "type": "delete"
+        }
+      }
+    },
+    {
+      "id": "pnpm-other-stores",
+      "name": "pnpm stores in other places",
+      "category": "developer",
+      "explain": "pnpm stores outside the macOS default folder, left by older pnpm versions or other settings.",
+      "after": "Projects already installed keep working. If a pnpm you use still keeps its store here, it downloads packages again on the next install.",
+      "safety": "review",
+      "stage": 2,
+      "source": "https://pnpm.io/settings/store#storedir",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "pnpm"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.pnpm-store/*",
+          "~/.local/share/pnpm/store/*"
+        ],
+        "select": "newest"
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "adobe-media-cache",
+      "name": "Adobe media cache",
+      "category": "creative",
+      "explain": "Copies of audio and video that Premiere Pro, After Effects, Media Encoder and Audition make so editing plays smoothly.",
+      "after": "The apps build the cache again when you open a project, so the first playback may be slower.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "https://helpx.adobe.com/premiere-pro/using/preferences.html",
+      "minSize": 100000000,
+      "inUse": {
+        "bundleIds": [
+          "com.adobe.PremierePro.*",
+          "com.adobe.AfterEffects.*",
+          "com.adobe.ame.*",
+          "com.adobe.Audition.*"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Application Support/Adobe/Common/Media Cache Files",
+          "~/Library/Application Support/Adobe/Common/Media Cache",
+          "~/Library/Application Support/Adobe/Common/Peak Files"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "adobe-camera-raw-cache",
+      "name": "Adobe Camera Raw cache",
+      "category": "creative",
+      "explain": "Previews Camera Raw keeps of raw photos you opened in Photoshop, Lightroom Classic or Bridge.",
+      "after": "Camera Raw builds the previews again when you open those photos, which may take a moment.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 100000000,
+      "inUse": {
+        "bundleIds": [
+          "com.adobe.Photoshop.*",
+          "com.adobe.LightroomClassicCC7",
+          "com.adobe.bridge.*"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/Adobe Camera Raw*"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "davinci-resolve-cache",
+      "name": "DaVinci Resolve cache",
+      "category": "creative",
+      "explain": "Render and optimized media cache DaVinci Resolve writes so playback stays smooth.",
+      "after": "Resolve renders the cache again when you work on those projects, which takes a while.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "Resolve"
+        ],
+        "bundleIds": [
+          "com.blackmagic-design.DaVinciResolve.*",
+          "com.blackmagic-design.DaVinciResolve"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Movies/CacheClip",
+          "~/Library/Caches/com.blackmagic-design.DaVinciResolve"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "figma-cache",
+      "name": "Figma cache",
+      "category": "creative",
+      "explain": "Files and code the Figma app keeps so files open faster.",
+      "after": "Figma downloads what it needs again when you open a file. Your files are stored online and are not touched.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 100000000,
+      "inUse": {
+        "bundleIds": [
+          "com.figma.Desktop"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/com.figma.Desktop",
+          "~/Library/Application Support/Figma/DesktopProfile/*/Cache",
+          "~/Library/Application Support/Figma/DesktopProfile/*/Code Cache",
+          "~/Library/Application Support/Figma/DesktopProfile/*/GPUCache"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "redshift-cache",
+      "name": "Redshift cache",
+      "category": "creative",
+      "explain": "Textures and shaders Redshift converted and kept for rendering.",
+      "after": "Redshift converts them again the next time you render, so the first render takes longer.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "https://help.maxon.net",
+      "minSize": 100000000,
+      "inUse": {
+        "processes": [
+          "Cinema 4D",
+          "Redshift"
+        ],
+        "bundleIds": [
+          "net.maxon.cinema4d",
+          "com.maxon.cinema4d"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/Redshift"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "chrome-cache",
+      "name": "Chrome cache",
+      "category": "browsers",
+      "explain": "Pages and files Chrome keeps so sites load faster.",
+      "after": "The browser downloads pages and files again as you visit sites, so they may load a bit slower at first. Logins, history and bookmarks are not touched.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 100000000,
+      "inUse": {
+        "bundleIds": [
+          "com.google.Chrome"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/Google/Chrome"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "chrome-profile-caches",
+      "name": "Chrome code and graphics caches",
+      "category": "browsers",
+      "explain": "Compiled scripts, graphics data and site caches Chrome keeps in each profile.",
+      "after": "The browser downloads pages and files again as you visit sites, so they may load a bit slower at first. Logins, history and bookmarks are not touched.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "https://chromium.googlesource.com/chromium/src/+/HEAD/docs/user_data_dir.md",
+      "minSize": 100000000,
+      "inUse": {
+        "bundleIds": [
+          "com.google.Chrome"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Application Support/Google/Chrome/*/Code Cache",
+          "~/Library/Application Support/Google/Chrome/*/GPUCache",
+          "~/Library/Application Support/Google/Chrome/*/Service Worker/CacheStorage"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "arc-cache",
+      "name": "Arc cache",
+      "category": "browsers",
+      "explain": "Pages and files Arc keeps so sites load faster.",
+      "after": "The browser downloads pages and files again as you visit sites, so they may load a bit slower at first. Logins, history and bookmarks are not touched.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "https://arc.net",
+      "minSize": 100000000,
+      "inUse": {
+        "bundleIds": [
+          "company.thebrowser.Browser"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/Arc",
+          "~/Library/Caches/company.thebrowser.Browser"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "brave-cache",
+      "name": "Brave cache",
+      "category": "browsers",
+      "explain": "Pages and files Brave keeps so sites load faster.",
+      "after": "The browser downloads pages and files again as you visit sites, so they may load a bit slower at first. Logins, history and bookmarks are not touched.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "https://brave.com",
+      "minSize": 100000000,
+      "inUse": {
+        "bundleIds": [
+          "com.brave.Browser"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/BraveSoftware"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "edge-cache",
+      "name": "Edge cache",
+      "category": "browsers",
+      "explain": "Pages and files Microsoft Edge keeps so sites load faster.",
+      "after": "The browser downloads pages and files again as you visit sites, so they may load a bit slower at first. Logins, history and bookmarks are not touched.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "https://www.microsoft.com/edge",
+      "minSize": 100000000,
+      "inUse": {
+        "bundleIds": [
+          "com.microsoft.edgemac"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/Microsoft Edge"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "firefox-cache",
+      "name": "Firefox cache",
+      "category": "browsers",
+      "explain": "Pages and files Firefox keeps so sites load faster.",
+      "after": "The browser downloads pages and files again as you visit sites, so they may load a bit slower at first. Logins, history and bookmarks are not touched.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "https://support.mozilla.org/kb/how-clear-firefox-cache",
+      "minSize": 100000000,
+      "inUse": {
+        "bundleIds": [
+          "org.mozilla.firefox"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/Firefox/Profiles/*/cache2"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "safari-cache",
+      "name": "Safari cache",
+      "category": "browsers",
+      "explain": "Pages and files Safari keeps so sites load faster. Ununu can only see it with Full Disk Access.",
+      "after": "The browser downloads pages and files again as you visit sites, so they may load a bit slower at first. Logins, history and bookmarks are not touched.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 100000000,
+      "inUse": {
+        "bundleIds": [
+          "com.apple.Safari"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/com.apple.Safari"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "slack-cache",
+      "name": "Slack cache",
+      "category": "apps",
+      "explain": "Files, images and code Slack keeps so it opens faster.",
+      "after": "Slack downloads them again as you use it. Messages and files stay in Slack.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "https://slack.com/help",
+      "minSize": 100000000,
+      "inUse": {
+        "bundleIds": [
+          "com.tinyspeck.slackmacgap"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Application Support/Slack/Cache",
+          "~/Library/Application Support/Slack/Code Cache",
+          "~/Library/Application Support/Slack/Service Worker/CacheStorage",
+          "~/Library/Containers/com.tinyspeck.slackmacgap/Data/Library/Application Support/Slack/Cache"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "discord-cache",
+      "name": "Discord cache",
+      "category": "apps",
+      "explain": "Images, files and code Discord keeps so it opens faster.",
+      "after": "Discord downloads them again as you use it. Messages stay in Discord.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "https://support.discord.com",
+      "minSize": 100000000,
+      "inUse": {
+        "bundleIds": [
+          "com.hnc.Discord"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Application Support/discord/Cache",
+          "~/Library/Application Support/discord/Code Cache"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "spotify-cache",
+      "name": "Spotify cache",
+      "category": "apps",
+      "explain": "Music Spotify keeps from streaming. Downloaded music is never touched.",
+      "after": "Spotify streams the music again when you play it.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "https://support.spotify.com/us/article/storage-and-data-information/",
+      "minSize": 100000000,
+      "inUse": {
+        "bundleIds": [
+          "com.spotify.client"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/com.spotify.client"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "teams-cache",
+      "name": "Microsoft Teams cache",
+      "category": "apps",
+      "explain": "Files and images Microsoft Teams keeps so it opens faster.",
+      "after": "Teams downloads them again as you use it. Chats and files stay in Teams.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-administration/clear-teams-cache",
+      "minSize": 100000000,
+      "inUse": {
+        "bundleIds": [
+          "com.microsoft.teams2"
+        ]
+      },
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Containers/com.microsoft.teams2/Data/Library/Caches"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "ios-device-backups",
+      "name": "iPhone and iPad backups",
+      "category": "apps",
+      "explain": "Backups of your iPhone or iPad on this Mac. Shown so you know their size. Manage backups in Finder under your device.",
+      "after": "Nothing is removed by Ununu.",
+      "safety": "never",
+      "stage": 4,
+      "source": "https://support.apple.com/en-us/108809",
+      "minSize": 1000000000,
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Application Support/MobileSync/Backup/*"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "none"
+        }
+      }
+    },
+    {
+      "id": "user-logs",
+      "name": "Your app logs",
+      "category": "system",
+      "explain": "Log files apps write about what they did, kept to help find problems. Includes crash reports (DiagnosticReports).",
+      "after": "Apps start new logs. Older entries are gone, and so are the crash reports, which no app writes again.",
+      "safety": "review",
+      "stage": 4,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 50000000,
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Logs/*"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "macos-install-data",
+      "name": "Leftover macOS install files",
+      "category": "system",
+      "explain": "Files left from a macOS update that did not finish or was not cleaned up. Shown so you know their size: Ununu cannot remove them, because they are outside your home folder.",
+      "after": "Nothing is removed by Ununu. To remove them yourself, run sudo rm -rf \"/macOS Install Data\" in Terminal. Nothing changes for the installed macOS.",
+      "safety": "never",
+      "stage": 4,
+      "source": "https://support.apple.com",
+      "minSize": 100000000,
+      "match": {
+        "type": "path",
+        "paths": [
+          "/macOS Install Data"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "none"
+        }
+      }
+    },
+    {
+      "id": "ios-software-updates",
+      "name": "iPhone and iPad software updates",
+      "category": "system",
+      "explain": "System files downloaded to update or restore an iPhone or iPad.",
+      "after": "Your Mac downloads them again the next time a device needs them.",
+      "safety": "review",
+      "stage": 4,
+      "source": "https://support.apple.com",
+      "minSize": 100000000,
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/iTunes/iPhone Software Updates/*.ipsw",
+          "~/Library/iTunes/iPad Software Updates/*.ipsw"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "old-installers",
+      "name": "Old installers in Downloads",
+      "category": "downloads",
+      "explain": "Installer files you downloaded more than 30 days ago. Apps they installed keep working.",
+      "after": "They are in the Trash. Download an installer again if you need it.",
+      "safety": "review",
+      "stage": 4,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 1000000,
+      "match": {
+        "type": "filetype",
+        "folders": [
+          "~/Downloads"
+        ],
+        "extensions": [
+          "dmg",
+          "pkg",
+          "mpkg"
+        ],
+        "olderThanDays": 30
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "old-archives",
+      "name": "Old archives in Downloads",
+      "category": "downloads",
+      "explain": "Archives you downloaded more than 60 days ago. Ununu cannot see inside archives, so check what they hold before removing.",
+      "after": "They are in the Trash until you empty it.",
+      "safety": "review",
+      "stage": 4,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 50000000,
+      "match": {
+        "type": "filetype",
+        "folders": [
+          "~/Downloads"
+        ],
+        "extensions": [
+          "zip",
+          "rar",
+          "7z",
+          "tar",
+          "gz",
+          "tgz",
+          "xz",
+          "bz2"
+        ],
+        "olderThanDays": 60
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "large-old-downloads",
+      "name": "Large old downloads",
+      "category": "downloads",
+      "explain": "Files over 500 MB in Downloads that have not changed in 90 days.",
+      "after": "They are in the Trash until you empty it.",
+      "safety": "review",
+      "stage": 4,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 500000000,
+      "match": {
+        "type": "filetype",
+        "folders": [
+          "~/Downloads"
+        ],
+        "extensions": [],
+        "olderThanDays": 90,
+        "minFileSize": 500000000
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "maxon-leftovers",
+      "name": "Maxon and Redshift leftovers",
+      "category": "leftovers",
+      "explain": "Settings, support files and app containers of Maxon apps that are no longer installed. An app's container may include documents the app saved there.",
+      "after": "They are in the Trash. If you install the app again, it starts with fresh settings. Anything the app saved in its container, including documents, is in the Trash with them.",
+      "safety": "review",
+      "stage": 4,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 1000000,
+      "match": {
+        "type": "leftover",
+        "bundleIdPrefixes": [
+          "com.maxon",
+          "net.maxon",
+          "com.redshift3d"
+        ],
+        "folderNames": [
+          "Maxon",
+          "Redshift"
+        ],
+        "appNames": [
+          "Cinema 4D",
+          "Maxon App",
+          "Redshift",
+          "ZBrush",
+          "Red Giant"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "adobe-leftovers",
+      "name": "Adobe leftovers",
+      "category": "leftovers",
+      "explain": "Settings, support files and app containers of Adobe apps that are no longer installed. An app's container may include documents the app saved there.",
+      "after": "They are in the Trash. If you install the app again, it starts with fresh settings. Anything the app saved in its container, including documents, is in the Trash with them.",
+      "safety": "review",
+      "stage": 4,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 10000000,
+      "match": {
+        "type": "leftover",
+        "bundleIdPrefixes": [
+          "com.adobe"
+        ],
+        "folderNames": [
+          "Adobe"
+        ],
+        "appNames": [
+          "Adobe Creative Cloud",
+          "Adobe Photoshop",
+          "Adobe Illustrator",
+          "Adobe Premiere Pro",
+          "Adobe After Effects",
+          "Adobe InDesign",
+          "Adobe Lightroom Classic",
+          "Adobe Acrobat",
+          "Adobe Acrobat Reader"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "generic-leftovers",
+      "name": "Leftovers of removed apps",
+      "category": "leftovers",
+      "explain": "Settings, support files and app containers of apps that are no longer on this Mac. An app's container may include documents the app saved there.",
+      "after": "They are in the Trash. If you install the app again, it starts with fresh settings. Anything the app saved in its container, including documents, is in the Trash with them.",
+      "safety": "review",
+      "stage": 4,
+      "source": "Observed on a real Mac, Dec 2026",
+      "minSize": 10000000,
+      "match": {
+        "type": "leftover",
+        "generic": true
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    }
+  ]
+}

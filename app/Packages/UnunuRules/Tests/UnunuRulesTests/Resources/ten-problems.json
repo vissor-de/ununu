@@ -1,0 +1,252 @@
+{
+  "version": "1.0.0",
+  "neverLeftover": [],
+  "rules": [
+    {
+      "id": "dup",
+      "name": "Dup",
+      "category": "developer",
+      "explain": "Explanation of dup.",
+      "after": "What happens after removing dup.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "Test fixture for dup.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.cache/dup"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "dup",
+      "name": "Dup",
+      "category": "developer",
+      "explain": "Explanation of dup.",
+      "after": "What happens after removing dup.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "Test fixture for dup.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.cache/dup"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "no-regenerate",
+      "name": "No regenerate",
+      "category": "developer",
+      "explain": "Explanation of no-regenerate.",
+      "after": "What happens after removing no-regenerate.",
+      "safety": "rebuildable",
+      "stage": 1,
+      "source": "Test fixture for no-regenerate.",
+      "match": {
+        "type": "dirname",
+        "names": [
+          "target"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "delete"
+        }
+      }
+    },
+    {
+      "id": "delete-on-safe",
+      "name": "Delete on safe",
+      "category": "developer",
+      "explain": "Explanation of delete-on-safe.",
+      "after": "What happens after removing delete-on-safe.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "Test fixture for delete-on-safe.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.cache/x"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "delete"
+        }
+      }
+    },
+    {
+      "id": "admin-on-safe",
+      "name": "Admin on safe",
+      "category": "system",
+      "explain": "Explanation of admin-on-safe.",
+      "after": "What happens after removing admin-on-safe.",
+      "safety": "safe",
+      "stage": 4,
+      "source": "Test fixture for admin-on-safe.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "/Library/Caches/x"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      },
+      "needsAdmin": true
+    },
+    {
+      "id": "too-broad",
+      "name": "Too broad",
+      "category": "system",
+      "explain": "Explanation of too-broad.",
+      "after": "What happens after removing too-broad.",
+      "safety": "safe",
+      "stage": 4,
+      "source": "Test fixture for too-broad.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "dot-dot",
+      "name": "Dot dot",
+      "category": "system",
+      "explain": "Explanation of dot-dot.",
+      "after": "What happens after removing dot-dot.",
+      "safety": "safe",
+      "stage": 4,
+      "source": "Test fixture for dot-dot.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/../Mail"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "rm-command",
+      "name": "Rm command",
+      "category": "developer",
+      "explain": "Explanation of rm-command.",
+      "after": "What happens after removing rm-command.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "Test fixture for rm-command.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.cache/rm"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "command",
+          "run": [
+            "rm",
+            "-rf",
+            "~/.cache/rm"
+          ]
+        }
+      }
+    },
+    {
+      "id": "semicolon-argument",
+      "name": "Semicolon argument",
+      "category": "developer",
+      "explain": "Explanation of semicolon-argument.",
+      "after": "What happens after removing semicolon-argument.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "Test fixture for semicolon-argument.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.npm/_cacache"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "command",
+          "run": [
+            "npm",
+            "cache",
+            "clean;",
+            "--force"
+          ]
+        }
+      }
+    },
+    {
+      "id": "stage-five",
+      "name": "Stage five",
+      "category": "developer",
+      "explain": "Explanation of stage-five.",
+      "after": "What happens after removing stage-five.",
+      "safety": "safe",
+      "stage": 5,
+      "source": "Test fixture for stage-five.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.cache/s"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "negative-stale",
+      "name": "Negative stale",
+      "category": "developer",
+      "explain": "Explanation of negative-stale.",
+      "after": "What happens after removing negative-stale.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "Test fixture for negative-stale.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.cache/n"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      },
+      "inUse": {
+        "staleDays": -1
+      }
+    }
+  ]
+}

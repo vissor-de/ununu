@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ununu large files</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 860px; box-sizing: border-box; padding: 40px; background: {{t.canvas}}; font-family: 'Geist', -apple-system, sans-serif; font-variant-numeric: tabular-nums; color: {{t.text}}; --window: {{t.window}}; --side: {{t.side}}; --surface: {{t.surface}}; --raised: {{t.raised}}; --selected: {{t.selected}}; --line: {{t.line}}; --line2: {{t.line2}}; --text: {{t.text}}; --text2: {{t.text2}}; --text3: {{t.text3}}; --accent: {{t.accent}}; --onAccent: {{t.onAccent}}; --used: {{t.used}}; --free: {{t.free}}">
+<div style="width: 1360px; height: 780px; box-sizing: border-box; border-radius: 18px; border: 1px solid var(--line2); background: var(--window); display: flex; overflow: hidden">
+<aside style="width: 220px; flex-shrink: 0; box-sizing: border-box; background: var(--side); border-right: 1px solid var(--line); padding: 16px 10px 16px; display: flex; flex-direction: column">
+<div style="display: flex; gap: 8px; padding: 2px 8px 0"><span style="width: 12px; height: 12px; border-radius: 6px; background: #FF5F57"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #FEBC2E"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #28C840"></span></div>
+<div style="padding: 26px 10px 0; display: flex; align-items: center; justify-content: space-between"><svg width="26" height="19" viewBox="0 0 49.31 35.71" fill="currentColor" role="img" aria-label="Ununu"><path d="M0,10c0-.79.64-1.43,1.43-1.43h5.71c.79,0,1.43.64,1.43,1.43v15.71c0,.79.64,1.43,1.43,1.43h15.71c.79,0,1.43-.64,1.43-1.43v-10.28c0-.79.64-1.43,1.43-1.43h5.71c.79,0,1.43.64,1.43,1.43v4.56c0,3.93-3.21,7.14-7.14,7.14h0c-.79,0-1.43.64-1.43,1.43h0c0,3.93-3.21,7.14-7.14,7.14h-11.43c-4.71,0-8.57-3.86-8.57-8.57V10Z"></path><path d="M49.31,25.71c0,.79-.64,1.43-1.43,1.43h-5.71c-.78,0-1.42-.64-1.42-1.42v-15.72c0-.79-.64-1.43-1.43-1.43h-15.71c-.79,0-1.42.64-1.42,1.42v10.28c0,.79-.64,1.43-1.43,1.43h-5.72c-.78,0-1.42-.64-1.42-1.42v-4.57c0-3.93,3.21-7.14,7.14-7.14h0c.79,0,1.43-.64,1.43-1.43h0C22.18,3.21,25.39,0,29.32,0h11.43c4.71,0,8.57,3.93,8.57,8.57v17.14Z"></path></svg><span style="font-size: 12px; color: var(--text3)">v1.0.0</span></div>
+<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 2px; margin-top: 24px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+<a href="#" style="height: 34px; box-sizing: border-box; padding: 0 10px; border-radius: 10px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-size: 13px; font-weight: 500; background: {{n.bg}}">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: {{n.color}}; flex-shrink: 0"><path d="{{n.d}}"></path></svg>
+<span>{{n.label}}</span>
+</a>
+</sc-for>
+</nav>
+<div style="flex-grow: 1"></div>
+<div style="padding: 0 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 2px; height: 12px">
+<sc-for list="{{ mini }}" as="b" hint-placeholder-count="24"><span style="flex: 1 1 0; border-radius: 2px; background: {{b.c}}"></span></sc-for>
+</div>
+<span style="font-size: 12px; color: var(--text2)">83.2 GB free of 494.4 GB</span>
+</div>
+</aside>
+<main style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+<header style="height: 56px; flex-shrink: 0; box-sizing: border-box; padding: 0 20px 0 32px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line)">
+<h1 style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em">Large files</h1>
+</header>
+<div style="flex-grow: 1; min-height: 0; padding: 32px 40px 32px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 64px; line-height: 64px; font-weight: 300; letter-spacing: -0.05em">49.8</span><span style="font-size: 18px; font-weight: 500">GB</span><span style="font-size: 18px; color: var(--text3); margin-left: 6px">in 7 files</span></div>
+<span style="font-size: 14px; color: var(--text2)">Your own files over 500 MB. Ununu only shows them and never selects them for you.</span>
+</div>
+<div style="height: 32px; box-sizing: border-box; padding: 3px; border-radius: 16px; background: var(--selected); display: flex; gap: 2px">
+<button style="padding: 0 14px; border: none; border-radius: 13px; background: var(--raised); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 500; white-space: nowrap">Over 500 MB</button>
+<button style="padding: 0 14px; border: none; border-radius: 13px; background: none; color: var(--text2); font-family: inherit; font-size: 13px; font-weight: 500; white-space: nowrap">Not opened in a year</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{ files }}" as="f" hint-placeholder-count="7">
+<div style="height: 64px; box-sizing: border-box; border-radius: 14px; padding: 0 16px 0 12px; display: flex; align-items: center; gap: 16px; background: {{f.bg}}; box-shadow: {{f.ring}}">
+<span style="width: 40px; height: 40px; flex-shrink: 0; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--line); background: var(--raised); display: flex; align-items: center; justify-content: center; color: var(--text2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.d}}"></path></svg></span>
+<span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.name}}</span><span style="font-size: 13px; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.path}}</span></span>
+<sc-if value="{{ f.active }}" hint-placeholder-val="{{ false }}">
+<span style="display: flex; gap: 8px; flex-shrink: 0">
+<button style="height: 32px; box-sizing: border-box; padding: 0 14px; border-radius: 16px; border: 1px solid var(--line2); background: var(--raised); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 500; white-space: nowrap">Show in Finder</button>
+<button style="height: 32px; box-sizing: border-box; padding: 0 14px; border-radius: 16px; border: 1px solid var(--line2); background: var(--raised); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 500; white-space: nowrap">Move to Trash</button>
+</span>
+</sc-if>
+<sc-if value="{{ f.idle }}" hint-placeholder-val="{{ true }}"><span style="width: 220px; flex-shrink: 0; font-size: 13px; color: var(--text2); white-space: nowrap">{{f.when}}</span></sc-if>
+<span style="width: 110px; flex-shrink: 0; display: flex; align-items: baseline; justify-content: flex-end; gap: 4px; white-space: nowrap"><span style="font-size: 24px; font-weight: 300; letter-spacing: -0.03em">{{f.num}}</span><span style="font-size: 13px; font-weight: 500">GB</span></span>
+</div>
+</sc-for>
+</div>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+renderVals() {
+const dark = this.props.dark ?? false;
+const t = dark ? {
+canvas: '#141413', window: '#1F1E1D', side: '#1A1918', surface: '#262624', raised: '#2B2A27', selected: 'rgba(255,255,255,0.07)', line: '#2E2D2A', line2: '#3A3935',
+text: '#F5F4EF', text2: '#A6A39A', text3: '#6E6C66', accent: '#989EFA', onAccent: '#1C1F27', used: '#D9D7CF', free: '#3B4349'
+} : {
+canvas: '#EFEFF2', window: '#FFFFFF', side: '#F7F7F9', surface: '#F7F8FB', raised: '#FFFFFF', selected: 'rgba(28,31,39,0.06)', line: '#ECECF0', line2: '#E2E3E8',
+text: '#1C1F27', text2: '#71737D', text3: '#A2A4AD', accent: '#8C93F8', onAccent: '#1C1F27', used: '#1C1F27', free: '#BBDEF7'
+};
+t.grad = dark
+? '#242321'
+: 'radial-gradient(42% 62% at 0% 50%, rgba(209,235,250,0.75) 0%, rgba(209,235,250,0) 70%), radial-gradient(36% 52% at 96% 0%, rgba(140,147,248,0.26) 0%, rgba(140,147,248,0) 70%), radial-gradient(28% 40% at 100% 100%, rgba(255,176,135,0.20) 0%, rgba(255,176,135,0) 70%), #F9FAFC';
+t.gradLine = dark ? '#2E2D2A' : '#EAEBFB';
+const barFree = dark ? 'rgba(170,211,244,0.24)' : '#AAD3F4';
+const P = {
+grid: 'M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4',
+trash: 'M4 7l16 0 M10 11l0 6 M14 11l0 6 M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12 M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3',
+map: 'M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12 M12 4v16 M4 15h8 M12 12h8 M16 12v8 M16 16h4',
+file: 'M14 3v4a1 1 0 0 0 1 1h4 M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2 M9 17h6 M9 13h6',
+history: 'M12 8l0 4l2 2 M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5',
+code: 'M7 8l-4 4l4 4 M17 8l4 4l-4 4 M14 4l-4 16',
+download: 'M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2 M7 11l5 5l5 -5 M12 4l0 12',
+window: 'M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10 M6 8h.01 M9 8h.01',
+sparkles: 'M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6',
+pkg: 'M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5 M12 12l8 -4.5 M12 12l0 9 M12 12l-8 -4.5 M16 5.25l-8 4.5',
+brush: 'M3 21v-4a4 4 0 1 1 4 4h-4 M21 3a16 16 0 0 0 -12.8 10.2 M21 3a16 16 0 0 1 -10.2 12.8 M10.6 9a9 9 0 0 1 4.4 4.4'
+};
+const navRaw = [['Overview', P.grid], ['Cleanable', P.trash], ['Space map', P.map], ['Large files', P.file, true], ['History', P.history]];
+const nav = navRaw.map(n => ({ label: n[0], d: n[1], bg: n[2] ? t.selected : 'transparent', color: n[2] ? t.text : t.text2 }));
+const mini = Array.from({ length: 24 }, (_, i) => ({ c: i / 24 < 0.832 ? t.used : t.free }));
+const strip = (n, used, acc) => Array.from({ length: n }, (_, i) => ({ c: i / n < used ? t.used : (i / n < acc ? t.accent : barFree) }));
+const L = {};
+const I = {
+movie: 'M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12 M8 4l0 16 M16 4l0 16 M4 8l4 0 M4 16l4 0 M4 12l16 0 M16 8l4 0 M16 16l4 0',
+zip: 'M6 20.735a2 2 0 0 1 -1 -1.735v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-1 M11 17a2 2 0 0 1 2 2v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-2a2 2 0 0 1 2 -2 M11 5l-1 0 M13 7l-1 0 M11 9l-1 0 M13 11l-1 0 M11 13l-1 0 M13 15l-1 0',
+disc: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M7 12a5 5 0 0 1 5 -5 M12 17a5 5 0 0 0 5 -5',
+vm: 'M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10 M7 20h10 M9 16v4 M15 16v4'
+};
+const raw = [
+['Final render v3.mov', '~/Movies/Renders', 'Opened 8 months ago', '18.4', I.movie],
+['Windows 11 ARM.vhdx', '~/Parallels', 'Opened 1 year ago', '14.6', I.vm, true],
+['Showreel project cache.zip', '~/Desktop/Archive', 'Opened 2 years ago', '6.2', I.zip],
+['Brand library backup.zip', '~/Documents/Backups', 'Opened 1 year ago', '3.8', I.zip],
+['Screen Recording 2025-03-11.mov', '~/Desktop', 'Opened 9 months ago', '2.9', I.movie],
+['ubuntu-24.04-desktop-arm64.iso', '~/Downloads', 'Never opened', '2.6', I.disc],
+['Client handover.zip', '~/Documents/Projects', 'Opened 14 months ago', '1.3', I.zip]
+];
+const files = raw.map(r => ({ name: r[0], path: r[1], when: r[2], num: r[3], d: r[4], active: !!r[5], idle: !r[5], bg: r[5] ? t.selected : 'transparent', ring: r[5] ? 'inset 0 0 0 1.5px ' + (dark ? 'rgba(245,244,239,0.5)' : 'rgba(28,31,39,0.5)') : 'none' }));
+return { t, nav, mini, files };
+}
+}
+</script>
+</body>
+</html>

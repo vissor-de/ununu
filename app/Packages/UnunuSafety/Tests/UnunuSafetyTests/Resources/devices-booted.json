@@ -1,0 +1,20 @@
+{
+  "devices": {
+    "com.apple.CoreSimulator.SimRuntime.iOS-27-2": [],
+    "com.apple.CoreSimulator.SimRuntime.iOS-26-2": [
+      {
+        "dataPath": "/Users/user/Library/Developer/CoreSimulator/Devices/99999999-9999-4999-8999-999999999999/data",
+        "dataPathSize": 2400000000,
+        "logPath": "/Users/user/Library/Logs/CoreSimulator/99999999-9999-4999-8999-999999999999",
+        "udid": "99999999-9999-4999-8999-999999999999",
+        "lastUsedAt": "2026-12-01T12:00:00Z",
+        "isAvailable": true,
+        "logPathSize": 200000,
+        "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+        "state": "Booted",
+        "name": "iPhone 17"
+      }
+    ],
+    "com.apple.CoreSimulator.SimRuntime.iOS-18-6": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": "3.0.0",
+  "minAppVersion": "2.0.0",
+  "neverLeftover": [],
+  "rules": [
+    {
+      "id": "future-cache",
+      "name": "Future cache",
+      "category": "developer",
+      "explain": "Explanation of future-cache.",
+      "after": "What happens after removing future-cache.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "Test fixture for future-cache.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.cache/future-cache"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    }
+  ]
+}

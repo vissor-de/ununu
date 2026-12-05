@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Vissor
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the newest Xcode on the runner
+        run: |
+          newest=$(ls -d /Applications/Xcode*.app | grep -v -i beta | sort -V | tail -n 1)
+          [ -n "$newest" ] || newest=$(ls -d /Applications/Xcode*.app | sort -V | tail -n 1)
+          sudo xcode-select --switch "$newest"
+          xcodebuild -version
+          swift --version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Test the packages
+        run: |
+          for package in UnunuScan UnunuRules UnunuSafety UnunuActions UnunuFixtures; do
+            echo "::group::$package"
+            (cd "app/Packages/$package" && swift test -Xswiftc -strict-concurrency=complete)
+            echo "::endgroup::"
+          done
+
+      - name: Validate the rule library
+        working-directory: app/Packages/UnunuRules
+        run: swift run ununu-rules validate ../../../rules/rules.json
+
+      - name: Check the rule library against its JSON Schema
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet "jsonschema>=4.18"
+          "$RUNNER_TEMP/venv/bin/python" - <<'PY'
+          import json, sys
+          from jsonschema import Draft202012Validator
+          schema = json.load(open("rules/schema.json"))
+          rules = json.load(open("rules/rules.json"))
+          errors = list(Draft202012Validator(schema).iter_errors(rules))
+          for error in errors:
+              print(f"{'/'.join(map(str, error.absolute_path))}: {error.message}")
+          sys.exit(1 if errors else 0)
+          PY
+
+      - name: Generate the Xcode project
+        working-directory: app
+        run: xcodegen generate
+
+      - name: Build and test the app
+        working-directory: app
+        run: |
+          xcodebuild -project Ununu.xcodeproj -scheme Ununu -destination 'platform=macOS' \
+            CODE_SIGNING_ALLOWED=NO OTHER_SWIFT_FLAGS='$(inherited) -strict-concurrency=complete' \
+            test

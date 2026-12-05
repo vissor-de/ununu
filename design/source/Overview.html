@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ununu overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 860px; box-sizing: border-box; padding: 40px; background: {{t.canvas}}; font-family: 'Geist', -apple-system, sans-serif; font-variant-numeric: tabular-nums; color: {{t.text}}; --window: {{t.window}}; --side: {{t.side}}; --surface: {{t.surface}}; --raised: {{t.raised}}; --selected: {{t.selected}}; --line: {{t.line}}; --line2: {{t.line2}}; --text: {{t.text}}; --text2: {{t.text2}}; --text3: {{t.text3}}; --accent: {{t.accent}}; --onAccent: {{t.onAccent}}; --used: {{t.used}}; --free: {{t.free}}">
+<div style="width: 1360px; height: 780px; box-sizing: border-box; border-radius: 18px; border: 1px solid var(--line2); background: var(--window); display: flex; overflow: hidden">
+
+<aside style="width: 220px; flex-shrink: 0; box-sizing: border-box; background: var(--side); border-right: 1px solid var(--line); padding: 16px 10px 16px; display: flex; flex-direction: column">
+<div style="display: flex; gap: 8px; padding: 2px 8px 0"><span style="width: 12px; height: 12px; border-radius: 6px; background: #FF5F57"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #FEBC2E"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #28C840"></span></div>
+<div style="padding: 26px 10px 0"><svg width="26" height="19" viewBox="0 0 49.31 35.71" fill="currentColor" role="img" aria-label="Ununu"><path d="M0,10c0-.79.64-1.43,1.43-1.43h5.71c.79,0,1.43.64,1.43,1.43v15.71c0,.79.64,1.43,1.43,1.43h15.71c.79,0,1.43-.64,1.43-1.43v-10.28c0-.79.64-1.43,1.43-1.43h5.71c.79,0,1.43.64,1.43,1.43v4.56c0,3.93-3.21,7.14-7.14,7.14h0c-.79,0-1.43.64-1.43,1.43h0c0,3.93-3.21,7.14-7.14,7.14h-11.43c-4.71,0-8.57-3.86-8.57-8.57V10Z"></path><path d="M49.31,25.71c0,.79-.64,1.43-1.43,1.43h-5.71c-.78,0-1.42-.64-1.42-1.42v-15.72c0-.79-.64-1.43-1.43-1.43h-15.71c-.79,0-1.42.64-1.42,1.42v10.28c0,.79-.64,1.43-1.43,1.43h-5.72c-.78,0-1.42-.64-1.42-1.42v-4.57c0-3.93,3.21-7.14,7.14-7.14h0c.79,0,1.43-.64,1.43-1.43h0C22.18,3.21,25.39,0,29.32,0h11.43c4.71,0,8.57,3.93,8.57,8.57v17.14Z"></path></svg></div>
+<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 2px; margin-top: 24px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+<a href="#" style="height: 34px; box-sizing: border-box; padding: 0 10px; border-radius: 10px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-size: 13px; font-weight: 500; background: {{n.bg}}">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: {{n.color}}; flex-shrink: 0"><path d="{{n.d}}"></path></svg>
+<span>{{n.label}}</span>
+</a>
+</sc-for>
+</nav>
+<div style="flex-grow: 1"></div>
+<div style="padding: 0 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 2px; height: 12px">
+<sc-for list="{{ mini }}" as="b" hint-placeholder-count="24"><span style="flex: 1 1 0; border-radius: 2px; background: {{b.c}}"></span></sc-for>
+</div>
+<span style="font-size: 12px; color: var(--text2)">83.2 GB free of 494.4 GB</span>
+</div>
+</aside>
+
+<main style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+<header style="height: 56px; flex-shrink: 0; box-sizing: border-box; padding: 0 20px 0 32px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line)">
+<h1 style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em">Overview</h1>
+<span style="font-size: 13px; color: var(--text3)">{{status}}</span>
+<div style="flex-grow: 1"></div>
+<button style="opacity: {{rescanO}}; height: 32px; box-sizing: border-box; border-radius: 16px; border: 1px solid var(--line2); background: var(--raised); padding: 0 14px; display: flex; align-items: center; gap: 7px; font-family: inherit; font-size: 13px; font-weight: 500; color: var(--text)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4 M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg>Rescan</button>
+</header>
+
+<div style="flex-grow: 1; display: flex; padding: 32px 32px 32px 40px; gap: 48px">
+
+<section style="width: 340px; flex-shrink: 0; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 500">Categories</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+<a href="Cleanable.dc.html" style="height: 60px; box-sizing: border-box; border-radius: 14px; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; padding: 0 18px; display: {{c.real}}; align-items: center; gap: 14px; text-decoration: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: {{c.ic}}; flex-shrink: 0"><path d="{{c.d}}"></path></svg>
+<span style="flex-grow: 1; font-size: 14px; font-weight: 500">{{c.name}}</span>
+<span style="font-size: 14px; color: {{c.sub}}; display: {{c.sizeD}}">{{c.size}}</span><span style="width: 20px; height: 20px; border-radius: 10px; background: {{t.green}}; color: #FFFFFF; display: {{c.tickD}}; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"></path></svg></span>
+</a>
+<div aria-hidden="true" style="height: 60px; box-sizing: border-box; border-radius: 14px; border: 1px solid var(--line); padding: 0 18px; display: {{c.skel}}; align-items: center; gap: 14px; opacity: {{c.o}}">
+<span style="width: 20px; height: 20px; border-radius: 6px; background: {{t.skel}}"></span>
+<span style="width: {{c.w}}px; height: 10px; border-radius: 5px; background: {{t.skel}}"></span>
+<span style="flex-grow: 1"></span>
+<span style="width: 44px; height: 10px; border-radius: 5px; background: {{t.skel}}"></span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="flex-grow: 1; min-width: 0; border-radius: 24px; border: 1px solid {{t.gradLine}}; box-sizing: border-box; background: {{t.card}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px">
+<div style="position: relative; width: 480px; height: 440px; flex-shrink: 0">
+<sc-for list="{{ gauge }}" as="g" hint-placeholder-count="81">
+<span style="position: absolute; left: 238px; top: 10px; width: 4px; height: 22px; border-radius: 2px; background: {{g.c}}; opacity: {{g.o}}; transform-origin: 2px 220px; transform: {{g.r}}"></span>
+</sc-for>
+<span style="position: absolute; left: 60px; top: 50px; width: 360px; height: 360px; box-sizing: border-box; border-radius: 180px; border: 1px dashed {{t.ring}}"></span>
+<span style="position: absolute; left: 82px; top: 72px; width: 316px; height: 316px; box-sizing: border-box; border-radius: 158px; border: 1px solid {{t.dialLine}}; background: {{t.dialOuter}}"></span>
+<span style="position: absolute; left: 110px; top: 100px; width: 260px; height: 260px; box-sizing: border-box; border-radius: 130px; border: 1px solid {{t.dialLine}}; background: {{t.dialInner}}"></span>
+<span style="position: absolute; left: 236px; top: 78px; width: 8px; height: 8px; border-radius: 4px; background: var(--accent); opacity: {{dotO}}; transform-origin: 4px 152px; transform: {{dotR}}"></span>
+
+<div style="position: absolute; left: 110px; top: 100px; width: 260px; height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+<span style="width: 56px; height: 56px; border-radius: 28px; background: {{t.green}}; color: #FFFFFF; display: {{tickD}}; align-items: center; justify-content: center; margin-bottom: 14px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"></path></svg></span>
+<span style="display: {{tidyD}}; font-size: 22px; line-height: 28px; font-weight: 500; letter-spacing: -0.015em; text-align: center">Your Mac is tidy</span>
+<div style="display: {{numD}}; align-items: flex-start"><span style="font-size: 76px; line-height: 76px; font-weight: 300; letter-spacing: -0.05em">{{num}}</span><span style="font-size: 16px; font-weight: 500; margin: 10px 0 0 4px">{{unit}}</span></div>
+<span style="font-size: 14px; color: var(--text2); text-align: center; max-width: 180px">{{sub}}</span>
+</div>
+<span style="position: absolute; left: 42px; top: 408px; width: 80px; text-align: center; font-size: 13px; color: var(--text3)">Empty</span>
+<span style="position: absolute; left: 358px; top: 408px; width: 80px; text-align: center; font-size: 13px; color: var(--text3)">Full</span>
+</div>
+<div style="display: {{legendD}}; gap: 28px; font-size: 13px; color: var(--text2)">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 6px; height: 14px; border-radius: 3px; background: var(--used)"></span>Used  368.2 GB</span>
+<span style="display: {{cleanLegD}}; align-items: center; gap: 8px"><span style="width: 6px; height: 14px; border-radius: 3px; background: var(--accent)"></span>Cleanable  42.6 GB</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 6px; height: 14px; border-radius: 3px; background: var(--free)"></span>Free  83.2 GB</span>
+</div>
+<span style="display: {{hintD}}; height: 44px; align-items: center; font-size: 13px; color: var(--text3)">{{hint}}</span>
+<a href="Cleanable.dc.html" style="height: 44px; box-sizing: border-box; padding: 0 26px; border-radius: 22px; background: var(--accent); color: var(--onAccent); display: {{btnD}}; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none">Review and clean</a>
+</section>
+
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"state":{"editor":"string","default":"done"},"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+renderVals() {
+const dark = this.props.dark ?? false;
+const state = this.props.state ?? 'done';
+const t = dark ? {
+canvas: '#141413', window: '#1F1E1D', side: '#1A1918', surface: '#262624', raised: '#2B2A27', selected: 'rgba(255,255,255,0.07)', line: '#2E2D2A', line2: '#3A3935',
+text: '#F5F4EF', text2: '#A6A39A', text3: '#6E6C66', accent: '#989EFA', onAccent: '#1C1F27', used: '#D9D7CF', free: 'rgba(170,211,244,0.24)', grad: 'radial-gradient(42% 62% at 0% 50%, rgba(76,145,214,0.12) 0%, rgba(76,145,214,0) 70%), radial-gradient(36% 52% at 96% 0%, rgba(114,122,245,0.16) 0%, rgba(114,122,245,0) 70%), radial-gradient(28% 40% at 100% 100%, rgba(255,160,115,0.07) 0%, rgba(255,160,115,0) 70%), #1F1E1D', gradLine: '#2E2D2A', pick: '#33322F', onPick: '#F5F4EF'
+} : {
+canvas: '#EFEFF2', window: '#FFFFFF', side: '#F7F7F9', surface: '#F7F8FB', raised: '#FFFFFF', selected: 'rgba(28,31,39,0.06)', line: '#ECECF0', line2: '#E2E3E8',
+text: '#1C1F27', text2: '#71737D', text3: '#A2A4AD', accent: '#8C93F8', onAccent: '#1C1F27', used: '#1C1F27', free: '#AAD3F4', grad: 'radial-gradient(42% 62% at 0% 50%, rgba(209,235,250,0.75) 0%, rgba(209,235,250,0) 70%), radial-gradient(36% 52% at 96% 0%, rgba(140,147,248,0.26) 0%, rgba(140,147,248,0) 70%), radial-gradient(28% 40% at 100% 100%, rgba(255,176,135,0.20) 0%, rgba(255,176,135,0) 70%), #F9FAFC', gradLine: '#EAEBFB', pick: '#1C1F27', onPick: '#FFFFFF'
+};
+const sys = dark ? { blue: '#0A84FF', indigo: '#5E5CE6', cyan: '#64D2FF', purple: '#BF5AF2', orange: '#FF9F0A', gray: '#98989D' }
+: { blue: '#007AFF', indigo: '#5856D6', cyan: '#32ADE6', purple: '#AF52DE', orange: '#FF9500', gray: '#8E8E93' };
+const P = {
+grid: 'M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4',
+trash: 'M4 7l16 0 M10 11l0 6 M14 11l0 6 M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12 M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3',
+map: 'M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12 M12 4v16 M4 15h8 M12 12h8 M16 12v8 M16 16h4',
+file: 'M14 3v4a1 1 0 0 0 1 1h4 M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2 M9 17h6 M9 13h6',
+history: 'M12 8l0 4l2 2 M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5',
+code: 'M7 8l-4 4l4 4 M17 8l4 4l-4 4 M14 4l-4 16',
+download: 'M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2 M7 11l5 5l5 -5 M12 4l0 12',
+window: 'M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10 M6 8h.01 M9 8h.01',
+sparkles: 'M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6',
+pkg: 'M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5 M12 12l8 -4.5 M12 12l0 9 M12 12l-8 -4.5 M16 5.25l-8 4.5',
+brush: 'M3 21v-4a4 4 0 1 1 4 4h-4 M21 3a16 16 0 0 0 -12.8 10.2 M21 3a16 16 0 0 1 -10.2 12.8 M10.6 9a9 9 0 0 1 4.4 4.4'
+};
+const navRaw = [['Overview', P.grid, true], ['Cleanable', P.trash], ['Space map', P.map], ['Large files', P.file], ['History', P.history]];
+const nav = navRaw.map(n => ({ label: n[0], d: n[1], bg: n[2] ? t.selected : 'transparent', color: n[2] ? t.text : t.text2 }));
+const catRaw = [['Developer', '28.9 GB', P.code, sys.blue], ['Downloads', '6.6 GB', P.download, sys.indigo], ['Apps', '3.3 GB', P.window, sys.cyan], ['AI tools', '1.8 GB', P.sparkles, sys.purple], ['Leftovers', '1.1 GB', P.pkg, sys.gray], ['Creative', '0.9 GB', P.brush, sys.orange]];
+t.card = dark ? '#242321' : t.grad;
+t.ring = dark ? '#3A3935' : '#D9DBE3';
+t.dialOuter = dark ? '#2A2927' : 'rgba(255,255,255,0.72)';
+t.dialInner = dark ? '#1F1E1D' : '#FFFFFF';
+t.dialLine = dark ? '#3A3935' : '#E6E7EC';
+t.green = dark ? '#30D158' : '#34C759';
+t.skel = dark ? 'rgba(255,255,255,0.08)' : 'rgba(28,31,39,0.07)';
+const pending = dark ? 'rgba(255,255,255,0.09)' : 'rgba(28,31,39,0.08)';
+const realRow = (c, i, filled) => filled
+? { real: 'flex', skel: 'none', name: c[0], size: c[1], d: c[2], ic: t.onPick, bg: t.pick, fg: t.onPick, sub: dark ? '#A6A39A' : '#B4B6C0', border: '1px solid ' + t.pick, sizeD: 'block', tickD: 'none' }
+: { real: 'flex', skel: 'none', name: c[0], size: c[1], d: c[2], ic: c[3], bg: 'transparent', fg: t.text, sub: t.text2, border: '1px solid ' + t.line2, sizeD: 'block', tickD: 'none' };
+const skelRow = (o, w) => ({ real: 'none', skel: 'flex', o, w, name: '', size: '', d: '', ic: 'transparent', bg: 'transparent', fg: t.text, sub: t.text2, border: 'none', sizeD: 'block', tickD: 'none' });
+const N = 81;
+const USED = 0.832, CLEAN_START = 0.746;
+let dotO = 1, pillO = 1, edge = USED, unit = 'GB';
+let tickD = 'none', tidyD = 'none', numD = 'flex', cleanLegD = 'flex';
+let cats, gauge, num, sub, status, legendD = 'flex', btnD = 'flex', hintD = 'none', hint = '', rescanO = 1;
+if (state === 'scanning') {
+  const scanned = USED * 0.56;
+  gauge = Array.from({ length: N }, (_, i) => {
+    const f = i / (N - 1);
+    const head = f >= scanned && f < scanned + 0.045;
+    return { r: 'rotate(' + (-135 + i * 270 / (N - 1)).toFixed(2) + 'deg)', c: f < scanned ? t.used : (head ? t.accent : pending), o: head ? (1 - (f - scanned) / 0.045 * 0.6).toFixed(2) : 1 };
+  });
+  cats = [skelRow(1, 104), skelRow(0.82, 84), skelRow(0.66, 64), skelRow(0.5, 78), skelRow(0.36, 92), skelRow(0.22, 70)];
+  num = '231.4'; sub = 'scanned of 410.8 GB used'; status = 'Scanning, 1.2 million files';
+  legendD = 'none'; btnD = 'none'; hintD = 'flex'; hint = 'A full scan usually takes under 30 seconds'; rescanO = 0.4; edge = scanned; dotO = 0;
+} else if (state === 'finding') {
+  const found = CLEAN_START + (USED - CLEAN_START) * (18.3 / 42.6);
+  gauge = Array.from({ length: N }, (_, i) => {
+    const f = i / (N - 1);
+    let c = t.free, o = 1;
+    if (f < CLEAN_START) c = t.used; else if (f < found) c = t.accent; else if (f < USED) { c = t.accent; o = 0.32; }
+    return { r: 'rotate(' + (-135 + i * 270 / (N - 1)).toFixed(2) + 'deg)', c, o };
+  });
+  cats = [realRow(catRaw[0], 0, false), realRow(['Downloads', '4.1 GB', catRaw[1][2], catRaw[1][3]], 1, false), skelRow(0.8, 64), skelRow(0.6, 78), skelRow(0.42, 92), skelRow(0.26, 70)];
+  cats[0].size = '14.2 GB';
+  num = '18.3'; sub = 'found so far'; status = 'Finding cleanable items, 41 of 67 rules';
+  legendD = 'none'; btnD = 'none'; hintD = 'flex'; hint = 'Checking what is in use right now'; rescanO = 0.4; edge = found; dotO = 0;
+} else if (state === 'tidy') {
+  cats = catRaw.map(c => Object.assign(realRow(c, 0, false), { sizeD: 'none', tickD: 'flex' }));
+  gauge = Array.from({ length: N }, (_, i) => {
+    const f = i / (N - 1);
+    return { r: 'rotate(' + (-135 + i * 270 / (N - 1)).toFixed(2) + 'deg)', c: f < USED ? t.used : t.free, o: 1 };
+  });
+  num = ''; sub = '83.2 GB free on your disk'; status = 'Scanned just now';
+  tickD = 'flex'; tidyD = 'block'; numD = 'none'; cleanLegD = 'none'; btnD = 'none'; hintD = 'flex'; hint = 'Nothing to clean right now. Ununu checks again on every scan.'; dotO = 0;
+} else {
+  cats = catRaw.map((c, i) => realRow(c, i, i === 0));
+  gauge = Array.from({ length: N }, (_, i) => {
+    const f = i / (N - 1);
+    return { r: 'rotate(' + (-135 + i * 270 / (N - 1)).toFixed(2) + 'deg)', c: f < CLEAN_START ? t.used : (f < USED ? t.accent : t.free), o: 1 };
+  });
+  num = '42.6'; sub = 'Ready to free'; status = 'Scanned just now';
+}
+const mini = Array.from({ length: 24 }, (_, i) => ({ c: i / 24 < 0.832 ? t.used : t.free }));
+const ang = f => (-135 + f * 270).toFixed(2);
+const dotR = 'rotate(' + ang(USED) + 'deg)';
+const pillR = 'rotate(' + ang(edge) + 'deg)';
+return { t, nav, cats, gauge, mini, num, unit, sub, status, tickD, tidyD, numD, cleanLegD, legendD, btnD, hintD, hint, rescanO, dotO, pillO, dotR, pillR };
+}
+}
+</script>
+</body>
+</html>

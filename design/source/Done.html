@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ununu done</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 860px; box-sizing: border-box; padding: 40px; background: {{t.canvas}}; font-family: 'Geist', -apple-system, sans-serif; font-variant-numeric: tabular-nums; color: {{t.text}}; --window: {{t.window}}; --side: {{t.side}}; --surface: {{t.surface}}; --raised: {{t.raised}}; --selected: {{t.selected}}; --line: {{t.line}}; --line2: {{t.line2}}; --text: {{t.text}}; --text2: {{t.text2}}; --text3: {{t.text3}}; --accent: {{t.accent}}; --onAccent: {{t.onAccent}}; --used: {{t.used}}; --free: {{t.free}}">
+<div style="width: 1360px; height: 780px; box-sizing: border-box; border-radius: 18px; border: 1px solid var(--line2); background: var(--window); display: flex; overflow: hidden">
+<aside style="width: 220px; flex-shrink: 0; box-sizing: border-box; background: var(--side); border-right: 1px solid var(--line); padding: 16px 10px 16px; display: flex; flex-direction: column">
+<div style="display: flex; gap: 8px; padding: 2px 8px 0"><span style="width: 12px; height: 12px; border-radius: 6px; background: #FF5F57"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #FEBC2E"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #28C840"></span></div>
+<div style="padding: 26px 10px 0"><svg width="26" height="19" viewBox="0 0 49.31 35.71" fill="currentColor" role="img" aria-label="Ununu"><path d="M0,10c0-.79.64-1.43,1.43-1.43h5.71c.79,0,1.43.64,1.43,1.43v15.71c0,.79.64,1.43,1.43,1.43h15.71c.79,0,1.43-.64,1.43-1.43v-10.28c0-.79.64-1.43,1.43-1.43h5.71c.79,0,1.43.64,1.43,1.43v4.56c0,3.93-3.21,7.14-7.14,7.14h0c-.79,0-1.43.64-1.43,1.43h0c0,3.93-3.21,7.14-7.14,7.14h-11.43c-4.71,0-8.57-3.86-8.57-8.57V10Z"></path><path d="M49.31,25.71c0,.79-.64,1.43-1.43,1.43h-5.71c-.78,0-1.42-.64-1.42-1.42v-15.72c0-.79-.64-1.43-1.43-1.43h-15.71c-.79,0-1.42.64-1.42,1.42v10.28c0,.79-.64,1.43-1.43,1.43h-5.72c-.78,0-1.42-.64-1.42-1.42v-4.57c0-3.93,3.21-7.14,7.14-7.14h0c.79,0,1.43-.64,1.43-1.43h0C22.18,3.21,25.39,0,29.32,0h11.43c4.71,0,8.57,3.93,8.57,8.57v17.14Z"></path></svg></div>
+<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 2px; margin-top: 24px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+<a href="#" style="height: 34px; box-sizing: border-box; padding: 0 10px; border-radius: 10px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-size: 13px; font-weight: 500; background: {{n.bg}}">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: {{n.color}}; flex-shrink: 0"><path d="{{n.d}}"></path></svg>
+<span>{{n.label}}</span>
+</a>
+</sc-for>
+</nav>
+<div style="flex-grow: 1"></div>
+<div style="padding: 0 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 2px; height: 12px">
+<sc-for list="{{ mini }}" as="b" hint-placeholder-count="24"><span style="flex: 1 1 0; border-radius: 2px; background: {{b.c}}"></span></sc-for>
+</div>
+<span style="font-size: 12px; color: var(--text2)">83.2 GB free of 494.4 GB</span>
+</div>
+</aside>
+<main style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+<header style="height: 56px; flex-shrink: 0; box-sizing: border-box; padding: 0 20px 0 32px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line)">
+<h1 style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em">Done</h1>
+</header>
+<div style="flex-grow: 1; min-height: 0; display: flex; padding: 32px 40px 32px 32px; gap: 48px">
+<section style="width: 420px; flex-shrink: 0; box-sizing: border-box; border-radius: 24px; border: 1px solid {{t.gradLine}}; background: {{t.grad}}; padding: 36px 36px 32px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; color: var(--text2)">Freed</span>
+<div style="display: flex; align-items: flex-start"><span style="font-size: 96px; line-height: 96px; font-weight: 300; letter-spacing: -0.05em">28.4</span><span style="font-size: 20px; font-weight: 500; margin: 12px 0 0 6px">GB</span></div>
+<span style="font-size: 15px; color: var(--text2)">measured on your disk</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 22px"><div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: var(--text2)">Free before</span><span style="">83.2 GB</span></div>
+<div style="display: flex; gap: 2px; height: 14px"><sc-for list="{{ before }}" as="b" hint-placeholder-count="40"><span style="flex: 1 1 0; border-radius: 2px; background: {{b.c}}"></span></sc-for></div>
+</div><div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: var(--text2)">Free now</span><span style="font-weight: 600">111.6 GB</span></div>
+<div style="display: flex; gap: 2px; height: 14px"><sc-for list="{{ after }}" as="b" hint-placeholder-count="40"><span style="flex: 1 1 0; border-radius: 2px; background: {{b.c}}"></span></sc-for></div>
+</div><p style="margin: 0; font-size: 13px; line-height: 19px; color: var(--text2)">0.5 GB less than estimated. Some cache files were shared copies, which free space only once.</p></div>
+</section>
+<section style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 4px">
+<h2 style="margin: 0 0 6px; padding: 0 4px; font-size: 15px; font-weight: 500">What happened</h2>
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+<div style="height: 68px; display: flex; align-items: center; gap: 16px; padding: 0 4px; border-top: {{s.border}}">
+<span style="width: 24px; height: 24px; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}"><span style="width: 22px; height: 22px; border-radius: 11px; background: var(--accent); color: var(--onAccent); display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"></path></svg></span></sc-if>
+<sc-if value="{{ s.active }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="var(--line2)" stroke-width="2.5"></circle><circle cx="11" cy="11" r="9" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="20 57" transform="rotate(-90 11 11)"></circle></svg></sc-if>
+<sc-if value="{{ s.wait }}" hint-placeholder-val="{{ false }}"><span style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 9px; border: 1.5px solid var(--line2)"></span></sc-if>
+</span>
+<span style="width: 40px; height: 40px; flex-shrink: 0; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--line); background: var(--raised); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{s.fill}}" stroke="{{s.stroke}}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.d}}"></path></svg></span>
+<span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500; color: {{s.fg}}">{{s.name}}</span><span style="font-size: 13px; color: var(--text2)">{{s.how}}</span></span>
+<span style="font-size: 15px; font-weight: 500; color: {{s.fg}}">{{s.size}}</span>
+</div>
+</sc-for>
+</section>
+</div>
+<div style="height: 72px; flex-shrink: 0; box-sizing: border-box; border-top: 1px solid var(--line); padding: 0 24px 0 32px; display: flex; align-items: center; gap: 12px">
+<span style="font-size: 14px; color: var(--text2)">Next time you open one of the 23 projects, run npm install first.</span><div style="flex-grow: 1"></div>
+<a href="#" style="height: 40px; box-sizing: border-box; padding: 0 18px; border-radius: 20px; border: 1px solid var(--line2); background: var(--raised); color: var(--text); display: flex; align-items: center; font-size: 14px; font-weight: 500; text-decoration: none">Show history</a>
+<a href="Overview.dc.html" style="height: 40px; box-sizing: border-box; padding: 0 24px; border-radius: 20px; background: var(--accent); color: var(--onAccent); display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none">Done</a>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+renderVals() {
+const dark = this.props.dark ?? false;
+const t = dark ? {
+canvas: '#141413', window: '#1F1E1D', side: '#1A1918', surface: '#262624', raised: '#2B2A27', selected: 'rgba(255,255,255,0.07)', line: '#2E2D2A', line2: '#3A3935',
+text: '#F5F4EF', text2: '#A6A39A', text3: '#6E6C66', accent: '#989EFA', onAccent: '#1C1F27', used: '#D9D7CF', free: '#3B4349'
+} : {
+canvas: '#EFEFF2', window: '#FFFFFF', side: '#F7F7F9', surface: '#F7F8FB', raised: '#FFFFFF', selected: 'rgba(28,31,39,0.06)', line: '#ECECF0', line2: '#E2E3E8',
+text: '#1C1F27', text2: '#71737D', text3: '#A2A4AD', accent: '#8C93F8', onAccent: '#1C1F27', used: '#1C1F27', free: '#BBDEF7'
+};
+t.grad = dark
+? '#242321'
+: 'radial-gradient(42% 62% at 0% 50%, rgba(209,235,250,0.75) 0%, rgba(209,235,250,0) 70%), radial-gradient(36% 52% at 96% 0%, rgba(140,147,248,0.26) 0%, rgba(140,147,248,0) 70%), radial-gradient(28% 40% at 100% 100%, rgba(255,176,135,0.20) 0%, rgba(255,176,135,0) 70%), #F9FAFC';
+t.gradLine = dark ? '#2E2D2A' : '#EAEBFB';
+const barFree = dark ? 'rgba(170,211,244,0.24)' : '#AAD3F4';
+const P = {
+grid: 'M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4 M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4',
+trash: 'M4 7l16 0 M10 11l0 6 M14 11l0 6 M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12 M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3',
+map: 'M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12 M12 4v16 M4 15h8 M12 12h8 M16 12v8 M16 16h4',
+file: 'M14 3v4a1 1 0 0 0 1 1h4 M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2 M9 17h6 M9 13h6',
+history: 'M12 8l0 4l2 2 M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5',
+code: 'M7 8l-4 4l4 4 M17 8l4 4l-4 4 M14 4l-4 16',
+download: 'M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2 M7 11l5 5l5 -5 M12 4l0 12',
+window: 'M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10 M6 8h.01 M9 8h.01',
+sparkles: 'M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6',
+pkg: 'M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5 M12 12l8 -4.5 M12 12l0 9 M12 12l-8 -4.5 M16 5.25l-8 4.5',
+brush: 'M3 21v-4a4 4 0 1 1 4 4h-4 M21 3a16 16 0 0 0 -12.8 10.2 M21 3a16 16 0 0 1 -10.2 12.8 M10.6 9a9 9 0 0 1 4.4 4.4'
+};
+const navRaw = [['Overview', P.grid], ['Cleanable', P.trash, true], ['Space map', P.map], ['Large files', P.file], ['History', P.history]];
+const nav = navRaw.map(n => ({ label: n[0], d: n[1], bg: n[2] ? t.selected : 'transparent', color: n[2] ? t.text : t.text2 }));
+const mini = Array.from({ length: 24 }, (_, i) => ({ c: i / 24 < 0.832 ? t.used : t.free }));
+const strip = (n, used, acc) => Array.from({ length: n }, (_, i) => ({ c: i / n < used ? t.used : (i / n < acc ? t.accent : barFree) }));
+const L = {"nodedotjs": {"title": "Node.js", "hex": "5FA04E", "d": "M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"}, "npm": {"title": "npm", "hex": "CB3837", "d": "M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"}, "xcode": {"title": "Xcode", "hex": "147EFB", "d": "M19.06 5.3327c.4517-.1936.7744-.2581 1.097-.1936.5163.1291.7744.5163.968.7098.1936.3872.9034.7744 1.2261.8389.2581.0645.7098-.6453 1.0325-1.2906.3227-.5808.5163-1.3552.4517-1.5488-.0645-.1936-.968-.5808-1.1616-.5808-.1291 0-.3872.1291-.8389.0645-.4517-.0645-.9034-.5808-1.1616-.968-.4517-.6453-1.097-1.0325-1.6778-1.3552-.6453-.3227-1.3552-.5163-2.065-.6453-1.0325-.2581-2.065-.4517-3.0975-.3227-.5808.0645-1.2906.1291-1.8069.3227-.0645 0-.1936.1936-.0645.1936s.5808.0645.5808.0645-.5807.1292-.5807.2583c0 .1291.0645.1291.1291.1291.0645 0 1.4842-.0645 2.065 0 .6453.1291 1.3552.4517 1.8069 1.2261.7744 1.4197.4517 2.7749.2581 3.2266-.968 2.1295-8.6472 15.2294-9.0344 16.1328-.3873.9034-.5163 1.4842.5807 2.065s1.6778.3227 2.0005-.0645c.3872-.5163 7.0339-17.1654 9.2925-18.2624zm-3.6138 8.7117h1.5488c1.0325 0 1.2261.5163 1.2261.7098.0645.5163-.1936 1.1616-1.2261 1.1616h-.968l.7744 1.2906c.4517.7744.2581 1.1616 0 1.4197-.3872.3872-1.2261.3872-1.6778-.4517l-.9034-1.5488c-.6453 1.4197-1.2906 2.9684-2.065 4.7753h4.0009c1.9359 0 3.5492-1.6133 3.5492-3.5492V6.5588c-.0645-.1291-.1936-.0645-.2581 0-.3872.4517-1.4842 2.0004-4.001 7.4856zm-9.8087 8.0019h-.3227c-2.3231 0-4.1945-1.8714-4.1945-4.1945V7.0105c0-2.3231 1.8714-4.1945 4.1945-4.1945h9.3571c-.1936-.1936-.968-.5163-1.7423-.4517-.3227 0-.968.1291-1.3552-.1291-.3872-.3227-.3227-.5163-.9034-.5163H4.9277c-2.6458 0-4.7753 2.1295-4.7753 4.7753v11.7447c0 2.6458 2.1295 4.7753 4.4527 4.7108.6452 0 .8388-.5162 1.0324-.9034zM20.4152 6.9459v10.9058c0 2.3231-1.8714 4.1945-4.1945 4.1945H11.897s-.3872 1.0325.8389 1.0325h3.8719c2.6458 0 4.7753-2.1295 4.7753-4.7753V8.8173c.0646-.9034-.7098-1.4842-.9679-1.8714zm-18.5851.0646v10.8413c0 1.9359 1.6133 3.5492 3.5492 3.5492h.5808c0-.0645.7744-1.4197 2.4522-4.2591.1936-.3872.4517-.7744.7098-1.2261H4.4114c-.5808 0-.9034-.3872-.968-.7098-.1291-.5163.1936-1.1616.9034-1.1616h2.3877l3.033-5.2916s-.7098-1.2906-.9034-1.6133c-.2582-.4517-.1291-.9034.129-1.1615.3872-.3872 1.0325-.5808 1.6778.4517l.2581.3872.2581-.3872c.5808-.8389.968-.7744 1.2906-.7098.5163.1291.8389.7098.3872 1.6133L8.864 14.0444h1.3552c.4517-.7744.9034-1.5488 1.3552-2.3877-.0645-.3227-.1291-.7098-.0645-1.0325.0645-.5163.3227-.968.6453-1.3552l.3872.6453c1.2261-2.1295 2.1295-3.9364 2.3877-4.6463.1291-.3872.3227-1.1616.1291-1.8069H5.3794c-2.0005.0001-3.5493 1.6134-3.5493 3.5494zM4.605 17.7872c0-.0645.7744-1.4197.7744-1.4197 1.2261-.3227 1.8069.4517 1.8714.5163 0 0-.8389 1.4842-1.097 1.7423s-.5808.3227-.9034.2581c-.5164-.129-.839-.6453-.6454-1.097z"}, "pnpm": {"title": "pnpm", "hex": "F69220", "d": "M0 0v7.5h7.5V0zm8.25 0v7.5h7.498V0zm8.25 0v7.5H24V0zM2 2h3.5v3.5H2zm8.25 0h3.498v3.5H10.25zm8.25 0H22v3.5h-3.5zM8.25 8.25v7.5h7.498v-7.5zm8.25 0v7.5H24v-7.5zm2 2H22v3.5h-3.5zM0 16.5V24h7.5v-7.5zm8.25 0V24h7.498v-7.5zm8.25 0V24H24v-7.5z"}};
+const st = (name, how, size, logo, state, first) => ({ name, how, size,
+d: logo ? logo.d : P.search, fill: logo ? '#' + logo.hex : 'none', stroke: logo ? 'none' : t.text2,
+done: state === 'done', active: state === 'active', wait: state === 'wait', fg: state === 'wait' ? t.text3 : t.text,
+border: first ? 'none' : '1px solid var(--line)' });
+const steps = [st('Stale node_modules', 'Removed directly', '14.2 GB', L.nodedotjs, 'done', true), st('npm cache', 'Cleaned by npm', '8.0 GB', L.npm, 'done'), st('pnpm store', 'Cleaned by pnpm', '1.8 GB', L.pnpm, 'done'), st('Xcode build data', 'In the Trash, can be put back', '4.4 GB', L.xcode, 'done')];
+const before = strip(40, 0.832, 0.832);
+const after = strip(40, 0.774, 0.832);
+return { t, nav, mini: Array.from({ length: 24 }, (_, i) => ({ c: i / 24 < 0.774 ? t.used : t.free })), steps, before, after };
+}
+}
+</script>
+</body>
+</html>

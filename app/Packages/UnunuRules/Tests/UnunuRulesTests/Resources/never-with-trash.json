@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "neverLeftover": [],
+  "rules": [
+    {
+      "id": "photos-library",
+      "name": "Photos library",
+      "category": "apps",
+      "explain": "Explanation of photos-library.",
+      "after": "What happens after removing photos-library.",
+      "safety": "never",
+      "stage": 4,
+      "source": "Test fixture for photos-library.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Pictures/Photos Library.photoslibrary"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    }
+  ]
+}

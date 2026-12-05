@@ -1,0 +1,158 @@
+name: Ununu
+options:
+  bundleIdPrefix: app.ununu
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+packages:
+  UnunuScan:
+    path: Packages/UnunuScan
+  UnunuRules:
+    path: Packages/UnunuRules
+  UnunuSafety:
+    path: Packages/UnunuSafety
+  UnunuActions:
+    path: Packages/UnunuActions
+
+targets:
+  Ununu:
+    type: application
+    platform: macOS
+    sources:
+      - path: Ununu
+        excludes:
+          - Resources/Fonts
+          - Info.plist
+          - AppIcon.icon
+      # Geist, copied as a folder so the bundle has Contents/Resources/Fonts (ATSApplicationFontsPath).
+      - path: Ununu/Resources/Fonts
+        type: folder
+        buildPhase: resources
+      - path: ../rules/rules.json
+        buildPhase: resources
+      # The app icon (Icon Composer): light and dark on macOS 26 and newer; actool renders the macOS 14 and 15 icon
+      # from it.
+      - path: Ununu/AppIcon.icon
+        type: file
+        buildPhase: resources
+    info:
+      path: Ununu/Info.plist
+      properties:
+        ATSApplicationFontsPath: Fonts
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSHumanReadableCopyright: "© 2026 Vissor"
+    dependencies:
+      - package: UnunuScan
+      - package: UnunuRules
+      - package: UnunuSafety
+      - package: UnunuActions
+    settings:
+      base:
+        PRODUCT_NAME: Ununu
+        PRODUCT_BUNDLE_IDENTIFIER: app.ununu.mac
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Ununu
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        ARCHS: "$(ARCHS_STANDARD)"
+        ONLY_ACTIVE_ARCH: NO
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        COMBINE_HIDPI_IMAGES: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        Debug:
+          ONLY_ACTIVE_ARCH: YES
+
+  # Unit tests of the app's models. The tested sources are compiled into the bundle itself, so no test host:
+  # running the tests never launches Ununu (which would start a disk scan). AppModel and ScanController are tested with
+  # a fake ScanEngine and clean sessions on temporary folders, never the real disk.
+  UnunuTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: UnunuTests
+      - path: Ununu/Engine/OverviewMetrics.swift
+      - path: Ununu/Engine/EdgeStates.swift
+      - path: Ununu/Engine/FreeSpaceMonitor.swift
+      - path: Ununu/Engine/StaleTracker.swift
+      - path: Ununu/Overview/OverviewStatus.swift
+      - path: Ununu/Overview/DialModel.swift
+      - path: Ununu/Design/ByteSize.swift
+      - path: Ununu/Design/SizeLabels.swift
+      - path: Ununu/Design/ContrastPairs.swift
+      - path: Ununu/Design/AccessibilityText.swift
+      - path: Ununu/Design/KeyboardFocus.swift
+      - path: Ununu/Cleanable/CleanableModel.swift
+      - path: Ununu/Review/ReviewModel.swift
+      - path: Ununu/Cleaning/CleaningModel.swift
+      - path: Ununu/Cleaning/DoneModel.swift
+      - path: Ununu/SpaceMap/MapModel.swift
+      - path: Ununu/SpaceMap/MapTile.swift
+      - path: Ununu/SpaceMap/MapModel+Layout.swift
+      - path: Ununu/SpaceMap/MapNavigation.swift
+      - path: Ununu/SpaceMap/SimulatorNames.swift
+      - path: Ununu/LargeFiles/LargeFilesModel.swift
+      - path: Ununu/LargeFiles/LargeFilesController.swift
+      - path: Ununu/History/HistoryModel.swift
+      - path: Ununu/History/HistoryController.swift
+      - path: Ununu/Settings/SettingsStore.swift
+      - path: Ununu/Settings/ScanSettings.swift
+      - path: Ununu/Settings/RulesInfo.swift
+      - path: Ununu/Settings/Links.swift
+      - path: Ununu/Settings/AppFeatures.swift
+      - path: Ununu/App/AppVersion.swift
+      - path: Ununu/Design/Icon.swift
+      - path: Ununu/ItemIcons/RuleIcons.swift
+      - path: Ununu/ItemIcons/BrandMarks.swift
+      - path: Ununu/ItemIcons/SVGPath.swift
+      - path: Ununu/Design/DateText.swift
+      - path: Ununu/Design/SelectionStyle.swift
+      - path: Ununu/Design/PathDisplay.swift
+      - path: Ununu/Design/Palette.swift
+      - path: Ununu/Design/RuleCategory+Presentation.swift
+      - path: Ununu/ItemIcons/AppIcons.swift
+      - path: Ununu/Engine/ScanController.swift
+      - path: Ununu/Engine/ScanEngine.swift
+      - path: Ununu/SpaceMap/MapController.swift
+      - path: Ununu/Onboarding/FullDiskAccessWatcher.swift
+      - path: Ununu/App/AppModel.swift
+      - path: Ununu/App/AppModel+Cleanable.swift
+      - path: Ununu/App/AppModel+Cleaning.swift
+    dependencies:
+      - package: UnunuScan
+      - package: UnunuRules
+      - package: UnunuSafety
+      - package: UnunuActions
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.ununu.mac.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+
+schemes:
+  Ununu:
+    build:
+      targets:
+        Ununu: all
+    test:
+      config: Debug
+      targets:
+        - UnunuTests
+    run:
+      config: Debug
+    archive:
+      config: Release

@@ -1,0 +1,187 @@
+{
+  "version": "1.2.3",
+  "neverLeftover": [
+    "com.autodesk.fusion360",
+    "Autodesk"
+  ],
+  "rules": [
+    {
+      "id": "npm-cache",
+      "name": "Npm cache",
+      "category": "developer",
+      "explain": "Explanation of npm-cache.",
+      "after": "What happens after removing npm-cache.",
+      "safety": "safe",
+      "stage": 2,
+      "source": "Test fixture for npm-cache.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/.npm/_cacache"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "command",
+          "run": [
+            "npm",
+            "cache",
+            "clean",
+            "--force"
+          ]
+        },
+        "fallback": {
+          "type": "trash"
+        }
+      },
+      "inUse": {
+        "processes": [
+          "npm",
+          "node"
+        ]
+      },
+      "minSize": 50000000
+    },
+    {
+      "id": "node-modules",
+      "name": "Node modules",
+      "category": "developer",
+      "explain": "Explanation of node-modules.",
+      "after": "What happens after removing node-modules.",
+      "safety": "rebuildable",
+      "stage": 1,
+      "source": "Test fixture for node-modules.",
+      "match": {
+        "type": "dirname",
+        "names": [
+          "node_modules"
+        ],
+        "withinMarker": [
+          "package.json"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "delete"
+        }
+      },
+      "regenerate": "npm install",
+      "inUse": {
+        "staleDays": 14
+      }
+    },
+    {
+      "id": "old-installers",
+      "name": "Old installers",
+      "category": "downloads",
+      "explain": "Explanation of old-installers.",
+      "after": "What happens after removing old-installers.",
+      "safety": "review",
+      "stage": 4,
+      "source": "Test fixture for old-installers.",
+      "match": {
+        "type": "filetype",
+        "folders": [
+          "~/Downloads"
+        ],
+        "extensions": [
+          "dmg",
+          "pkg"
+        ],
+        "olderThanDays": 30,
+        "minFileSize": 1000000
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "maxon-leftovers",
+      "name": "Maxon leftovers",
+      "category": "leftovers",
+      "explain": "Explanation of maxon-leftovers.",
+      "after": "What happens after removing maxon-leftovers.",
+      "safety": "review",
+      "stage": 4,
+      "source": "Test fixture for maxon-leftovers.",
+      "match": {
+        "type": "leftover",
+        "bundleIdPrefixes": [
+          "com.maxon"
+        ],
+        "folderNames": [
+          "Maxon"
+        ],
+        "appNames": [
+          "Cinema 4D"
+        ]
+      },
+      "action": {
+        "fallback": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "chrome-cache",
+      "name": "Chrome cache",
+      "category": "browsers",
+      "explain": "Explanation of chrome-cache.",
+      "after": "What happens after removing chrome-cache.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "Test fixture for chrome-cache.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/Google/Chrome/*/Cache"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      },
+      "inUse": {
+        "bundleIds": [
+          "com.google.Chrome"
+        ]
+      }
+    },
+    {
+      "id": "docker-data",
+      "name": "Docker data",
+      "category": "apps",
+      "explain": "Explanation of docker-data.",
+      "after": "What happens after removing docker-data.",
+      "safety": "review",
+      "stage": 4,
+      "source": "Test fixture for docker-data.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Containers/com.docker.docker"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "command",
+          "run": [
+            "docker",
+            "builder",
+            "prune",
+            "--force"
+          ],
+          "requiresRunning": [
+            "Docker"
+          ]
+        },
+        "fallback": {
+          "type": "none"
+        }
+      }
+    }
+  ]
+}

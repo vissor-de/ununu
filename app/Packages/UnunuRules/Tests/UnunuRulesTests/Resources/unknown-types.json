@@ -1,0 +1,71 @@
+{
+  "version": "1.0.0",
+  "neverLeftover": [],
+  "rules": [
+    {
+      "id": "adobe-media-cache",
+      "name": "Adobe media cache",
+      "category": "creative",
+      "explain": "Explanation of adobe-media-cache.",
+      "after": "What happens after removing adobe-media-cache.",
+      "safety": "safe",
+      "stage": 3,
+      "source": "Test fixture for adobe-media-cache.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Application Support/Adobe/Common/Media Cache Files"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "future-match",
+      "name": "Future match",
+      "category": "system",
+      "explain": "Explanation of future-match.",
+      "after": "What happens after removing future-match.",
+      "safety": "safe",
+      "stage": 4,
+      "source": "Test fixture for future-match.",
+      "match": {
+        "type": "regex",
+        "pattern": ".*"
+      },
+      "action": {
+        "preferred": {
+          "type": "trash"
+        }
+      }
+    },
+    {
+      "id": "future-step",
+      "name": "Future step",
+      "category": "ai-tools",
+      "explain": "Explanation of future-step.",
+      "after": "What happens after removing future-step.",
+      "safety": "safe",
+      "stage": 4,
+      "source": "Test fixture for future-step.",
+      "match": {
+        "type": "path",
+        "paths": [
+          "~/Library/Caches/ai-updater"
+        ]
+      },
+      "action": {
+        "preferred": {
+          "type": "shred",
+          "passes": 3
+        },
+        "fallback": {
+          "type": "trash"
+        }
+      }
+    }
+  ]
+}

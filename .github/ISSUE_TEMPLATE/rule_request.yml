@@ -1,0 +1,53 @@
+name: Rule request
+description: Suggest a folder or tool Ununu should clean up after.
+labels: [rule]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A rule needs evidence that removing the data is safe. The more of it you can give, the faster a rule can ship. See CONTRIBUTING.md, "Writing a rule".
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or app
+      placeholder: Example Tool 3.2
+    validations:
+      required: true
+  - type: input
+    id: folder
+    attributes:
+      label: Folder
+      description: Where the data lives, with ~ for your home folder.
+      placeholder: ~/Library/Caches/com.example.tool
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Typical size
+      placeholder: 2 to 10 GB
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence it is safe to remove
+      description: An official page from the tool's maker that describes the folder, its own cleanup command, or what happened when you removed it. Say what the tool does when the folder is gone.
+    validations:
+      required: true
+  - type: dropdown
+    id: safety
+    attributes:
+      label: Suggested tag
+      options:
+        - Safe (the tool makes it again on its own)
+        - Rebuildable (one command brings it back)
+        - Review (only the user can know)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Does the folder ever hold something you made or edited, such as settings, history or downloads you chose?

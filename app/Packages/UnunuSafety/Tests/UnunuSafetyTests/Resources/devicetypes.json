@@ -1,0 +1,21 @@
+{
+  "devicetypes": [
+    {
+      "productFamily": "iPhone",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+      "modelIdentifier": "iPhone19,2",
+      "name": "iPhone 18 Pro"
+    },
+    {
+      "productFamily": "iPhone",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-Duo",
+      "modelIdentifier": "iPhone19,4",
+      "name": "iPhone Duo"
+    },
+    {
+      "productFamily": "Apple Watch",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-11-46mm",
+      "name": "Apple Watch Series 11 (46mm)"
+    }
+  ]
+}

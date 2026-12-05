@@ -1,0 +1,9 @@
+Full-colour logos in Ununu's item tiles come from the "SVG Logos" set by Gil Barbara,
+through the @iconify-json/logos npm package 1.2.21
+https://github.com/gilbarbara/logos  https://icon-sets.iconify.design/logos/
+
+The set is released under CC0 1.0 Universal (public domain dedication):
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The logos themselves remain trademarks of their owners. Ununu uses each logo only to show which tool an item
+belongs to.

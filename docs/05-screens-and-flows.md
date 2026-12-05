@@ -191,7 +191,7 @@ A separate window (Cmd+, and the app menu), 720 × 640, not resizable: the signa
   - Rule library ("Built into this version of Ununu"; "What Ununu knows how to clean" once rule updates are on): Version, Rules (the count) and Last checked (a relative time, or Never).
   - Updates: shown only when a trusted rules key is compiled in (`AppFeatures.ruleUpdates`), so not in version 1.0.0; rule updates arrive with a later version. Then ("New rules from ununu.app, when you check"): Ununu never checks on its own, and "Check now" runs the signed update check at once ("Checking" while it runs). The result: "Up to date", "Updated to <version>, <n> rules", or the reason in plain words ("Could not reach ununu.app", "The update was not signed correctly, so it was ignored"). An update marks the scan results stale.
 - Access: Full Disk Access ("Lets Ununu see every folder, so sizes are complete"): a lavender dot and "Granted", or a peach dot, "Not granted" and "Open System Settings" (the same pane as onboarding). Updates live while the tab is open.
-- About: the Ununu symbol, "Ununu", "Version <version> (<build>)", "A free app by Vissor", and the links "ununu.app" and "Source code" (shown once the repository URL is set in Links.swift).
+- About: the Ununu symbol, "Ununu", "Version <version> (<build>)", "A free app by Vissor", and the links "ununu.app" (the website) and "Source code" (the repository on GitHub), side by side under it. Both open in the browser.
 
 ## Item icons
 

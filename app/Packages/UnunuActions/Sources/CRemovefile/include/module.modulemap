@@ -1,0 +1,4 @@
+module CRemovefile {
+    header "CRemovefile.h"
+    export *
+}

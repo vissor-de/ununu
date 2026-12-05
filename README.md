@@ -1,5 +1,8 @@
 # Ununu
 
+[![CI](https://github.com/vissor-de/ununu/actions/workflows/ci.yml/badge.svg)](https://github.com/vissor-de/ununu/actions/workflows/ci.yml)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
+
 Ununu is a free, open source Mac app that shows where your disk space went, explains each item in plain words, and frees space without breaking anything.
 
 <p>
@@ -41,20 +44,26 @@ Download Ununu from [ununu.app](https://ununu.app). [CHANGELOG.md](CHANGELOG.md)
 
 You need macOS 14 or later, Xcode 26 or later (the app icon is an Icon Composer file; development uses Xcode 27.2) and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
-Clone this repository, then from its folder:
+Clone this repository, then build from its folder:
 
 ```sh
+git clone https://github.com/vissor-de/ununu.git
+cd ununu
 brew install xcodegen
 cd app
 xcodegen generate
 open Ununu.xcodeproj
 ```
 
-Then choose the Ununu scheme and press Run. The Xcode project is generated from `app/project.yml` and is not part of the repository. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to run the app tests (`xcodebuild test`) and the tests of every package, UnunuFixtures included.
+Then choose the Ununu scheme and press Run. The Xcode project is generated from `app/project.yml` and is not part of the repository. [CONTRIBUTING.md](CONTRIBUTING.md) "Tests" lists the exact commands CI runs for the app and every package, UnunuFixtures included.
 
 ## Writing a rule
 
 A rule is a short JSON entry: where the data lives, what it is, how safe it is to remove, and how to remove it. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to write one, test it against a fake home folder and validate it, and what a rule pull request needs.
+
+## Problems and ideas
+
+Report a bug or ask for a rule in [Issues](https://github.com/vissor-de/ununu/issues). A security problem goes through [SECURITY.md](SECURITY.md), never a public issue.
 
 ## Licence and trademarks
 

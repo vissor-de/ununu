@@ -52,7 +52,7 @@ Name: Ununu. Domain: ununu.app. Brand, identity, typefaces and design tokens are
 
 ## Decided
 
-- Open source under the GNU General Public License, version 3 or later (GPL-3.0-or-later). Code and rule library are public on GitHub.
+- Open source under the GNU General Public License, version 3 or later (GPL-3.0-or-later). Code and rule library are public on GitHub: https://github.com/vissor-de/ununu.
 - macOS 14 Sonoma or later, as a universal binary (Apple Silicon and Intel) with the hardened runtime.
 - Admin-level cleaning (system folders) is not in version 1.0.0: those items show the Terminal command instead (see 04).
 - English only at launch.

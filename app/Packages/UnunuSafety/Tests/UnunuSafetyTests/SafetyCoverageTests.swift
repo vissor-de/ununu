@@ -50,7 +50,7 @@ private func runGit(_ git: String, _ arguments: [String], in directory: String, 
     return process.terminationStatus
 }
 
-@Test(.tags(.system), .enabled(if: SafetyGuard.installedGit != nil, "needs the git of Xcode or the Command Line Tools"))
+@Test(.tags(.system), .unlessSystemSkipped, .enabled(if: SafetyGuard.installedGit != nil, "needs the git of Xcode or the Command Line Tools"))
 func repositoryConfigNeverStartsAProgram() async throws {
     let git = try #require(SafetyGuard.installedGit)
     try await withFixture { fx in

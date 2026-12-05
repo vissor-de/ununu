@@ -36,7 +36,7 @@ Short and literal: version 1.0.0 sends nothing at all and never sends anything a
 Imprint data: see the site.
 
 ### Source
-Link to the GitHub repository and how to contribute rules.
+Link to the GitHub repository (https://github.com/vissor-de/ununu) and how to contribute rules.
 
 ## Language
 

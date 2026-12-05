@@ -4,9 +4,9 @@ Ununu removes files from people's Macs, so a security problem here can cost some
 
 ## How to report
 
-Use GitHub's private vulnerability reporting for this repository: open the **Security** tab, choose **Report a vulnerability**, and describe the problem. Only the maintainers can read the report.
+Use GitHub's private vulnerability reporting: open https://github.com/vissor-de/ununu/security, choose **Report a vulnerability**, and describe the problem. Only the maintainers can read the report.
 
-Please do not report security problems in public issues, discussions or pull requests.
+Never report a security problem in a public issue, discussion or pull request.
 
 A good report says:
 
@@ -25,7 +25,7 @@ Anything that could make Ununu remove, change or expose data it should not. For 
 - a way to get an unsigned or older rules file accepted;
 - anything that sends information about a user's files or Mac off the Mac.
 
-A rule that is too cautious, a wrong size or a confusing text is a normal bug: please open an issue for it.
+A rule that is too cautious, a wrong size or a confusing text is a normal bug: please open an [issue](https://github.com/vissor-de/ununu/issues) for it.
 
 ## What to expect
 

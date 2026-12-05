@@ -74,10 +74,19 @@ extension Tag {
     @Tag static var system: Self
 }
 
+extension Trait where Self == ConditionTrait {
+    /// Goes with every `.tags(.system)`. `swift test` cannot filter by tag, so the tag marks the test and this leaves it
+    /// out when UNUNU_SKIP_SYSTEM_TESTS=1, as CI sets it (CONTRIBUTING.md "Tests"). Without the variable it runs.
+    static var unlessSystemSkipped: Self {
+        .disabled(if: ProcessInfo.processInfo.environment["UNUNU_SKIP_SYSTEM_TESTS"] == "1",
+                  "a .system test, and UNUNU_SKIP_SYSTEM_TESTS=1")
+    }
+}
+
 // MARK: - Tests
 
 /// Tests that create and attach disk images. hdiutil fails when two of them run at once, so they run one by one.
-@Suite(.serialized, .tags(.system)) struct DiskImageTests {}
+@Suite(.serialized, .tags(.system), .unlessSystemSkipped) struct DiskImageTests {}
 
 @Test func totalMatchesReferenceWalker() async throws {
     try await withFixture { manifest in
@@ -334,7 +343,7 @@ extension DiskImageTests {
 
 // MARK: - Volume capacity
 
-@Test(.tags(.system)) func capacityOfTemporaryDirectory() throws {
+@Test(.tags(.system), .unlessSystemSkipped) func capacityOfTemporaryDirectory() throws {
     let c = try Volumes.capacity(for: FileManager.default.temporaryDirectory)
     #expect(c.totalBytes > 0)
     #expect(c.availableBytes <= c.totalBytes)
@@ -421,7 +430,7 @@ extension DiskImageTests {
     #expect(snapshot.date == expected)
 }
 
-@Test(.tags(.system)) func liveSnapshotList() async throws {
+@Test(.tags(.system), .unlessSystemSkipped) func liveSnapshotList() async throws {
     let started = Date()
     do {
         let snapshots = try await Snapshots.listLocal()

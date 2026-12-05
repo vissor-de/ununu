@@ -18,6 +18,15 @@ extension Tag {
     @Tag static var system: Self
 }
 
+extension Trait where Self == ConditionTrait {
+    /// Goes with every `.tags(.system)`. `swift test` cannot filter by tag, so the tag marks the test and this leaves it
+    /// out when UNUNU_SKIP_SYSTEM_TESTS=1, as CI sets it (CONTRIBUTING.md "Tests"). Without the variable it runs.
+    static var unlessSystemSkipped: Self {
+        .disabled(if: ProcessInfo.processInfo.environment["UNUNU_SKIP_SYSTEM_TESTS"] == "1",
+                  "a .system test, and UNUNU_SKIP_SYSTEM_TESTS=1")
+    }
+}
+
 // MARK: - Fixture
 
 /// The fixture's rules. No `inUse.processes`: the final checks read this Mac's real process list.
@@ -208,7 +217,7 @@ func waitUntilListed(pid: Int32, name: String) async -> Bool {
     return false
 }
 
-@Test(.tags(.system)) func processThatAppearsBlocksItsProject() async throws {
+@Test(.tags(.system), .unlessSystemSkipped) func processThatAppearsBlocksItsProject() async throws {
     try await withExecFixture { fx in
         let plan = try await fx.plan(only: ["stale-rust-target", "stale-node-modules"])
         let sleeper = Process()

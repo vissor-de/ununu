@@ -13,6 +13,15 @@ extension Tag {
     @Tag static var system: Self
 }
 
+extension Trait where Self == ConditionTrait {
+    /// Goes with every `.tags(.system)`. `swift test` cannot filter by tag, so the tag marks the test and this leaves it
+    /// out when UNUNU_SKIP_SYSTEM_TESTS=1, as CI sets it (CONTRIBUTING.md "Tests"). Without the variable it runs.
+    static var unlessSystemSkipped: Self {
+        .disabled(if: ProcessInfo.processInfo.environment["UNUNU_SKIP_SYSTEM_TESTS"] == "1",
+                  "a .system test, and UNUNU_SKIP_SYSTEM_TESTS=1")
+    }
+}
+
 // MARK: - Fixture
 
 struct Fixture {
@@ -203,7 +212,7 @@ private func staleNodeModules(_ path: String) -> RemovalRequest {
     }
 }
 
-@Test(.tags(.system)) func gitTrackedContentIsDenied() async throws {
+@Test(.tags(.system), .unlessSystemSkipped) func gitTrackedContentIsDenied() async throws {
     try await withFixture { fx in
         let project = fx.path("Desktop/projects/old-web")
         try fx.git(["init", "-q"], in: project)
@@ -222,7 +231,7 @@ private func staleNodeModules(_ path: String) -> RemovalRequest {
     }
 }
 
-@Test(.tags(.system)) func gitThatCannotRunDenies() async throws {
+@Test(.tags(.system), .unlessSystemSkipped) func gitThatCannotRunDenies() async throws {
     try await withFixture { fx in
         let project = fx.path("Desktop/projects/old-web")
         try fx.git(["init", "-q"], in: project)
@@ -247,7 +256,7 @@ private func staleNodeModules(_ path: String) -> RemovalRequest {
     }
 }
 
-@Test(.tags(.system)) func checkingChangesNothingOnDisk() async throws {
+@Test(.tags(.system), .unlessSystemSkipped) func checkingChangesNothingOnDisk() async throws {
     try await withFixture { fx in
         let project = fx.path("Desktop/projects/old-web")
         try fx.git(["init", "-q"], in: project)
@@ -337,7 +346,7 @@ private func fakeTool(_ fx: Fixture, folder: String, tool: String, mode: mode_t 
     }
 }
 
-@Test(.tags(.system)) func gitMissingMeansUnverifiableWithoutAnyDialog() async throws {
+@Test(.tags(.system), .unlessSystemSkipped) func gitMissingMeansUnverifiableWithoutAnyDialog() async throws {
     try await withFixture { fx in
         let project = fx.path("Desktop/projects/old-web")
         try fx.git(["init", "-q"], in: project)
@@ -375,7 +384,7 @@ private func fakeTool(_ fx: Fixture, folder: String, tool: String, mode: mode_t 
     }
 }
 
-@Test(.tags(.system)) func largeFileGitCheck() async throws {
+@Test(.tags(.system), .unlessSystemSkipped) func largeFileGitCheck() async throws {
     try await withFixture { fx in
         let project = fx.path("Desktop/projects/old-web")
         try fx.git(["init", "-q"], in: project)
@@ -390,7 +399,7 @@ private func fakeTool(_ fx: Fixture, folder: String, tool: String, mode: mode_t 
     }
 }
 
-@Test(.tags(.system)) func openFilesAreFound() async throws {
+@Test(.tags(.system), .unlessSystemSkipped) func openFilesAreFound() async throws {
     try await withFixture { fx in
         let file = fx.path("Downloads/open.bin")
         try fx.makeFile(file)

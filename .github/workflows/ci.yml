@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Vissor
 
+# Runs the commands in CONTRIBUTING.md "Tests", in the same order. Tests tagged .system need this Mac's real state
+# (the process list, git, hdiutil, volumes) and are left out here with UNUNU_SKIP_SYSTEM_TESTS=1.
+
 name: CI
 
 on:
@@ -14,35 +17,46 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  UNUNU_SKIP_SYSTEM_TESTS: "1"
+
 jobs:
   test:
     runs-on: macos-26
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - name: Use the newest Xcode on the runner
+      - name: Select Xcode 26.6 (Swift 6.3)
         run: |
-          newest=$(ls -d /Applications/Xcode*.app | grep -v -i beta | sort -V | tail -n 1)
-          [ -n "$newest" ] || newest=$(ls -d /Applications/Xcode*.app | sort -V | tail -n 1)
-          sudo xcode-select --switch "$newest"
+          xcode=/Applications/Xcode_26.6.app
+          if [ ! -d "$xcode" ]; then
+            echo "::error::$xcode is not on this runner. Installed:" /Applications/Xcode*.app
+            exit 1
+          fi
+          sudo xcode-select --switch "$xcode/Contents/Developer"
           xcodebuild -version
           swift --version
+          [ "$(xcodebuild -version | sed -n 1p)" = "Xcode 26.6" ]
 
       - name: Install XcodeGen
         run: brew install xcodegen
 
-      - name: Test the packages
+      - name: Build and test the packages
         run: |
           for package in UnunuScan UnunuRules UnunuSafety UnunuActions UnunuFixtures; do
             echo "::group::$package"
-            (cd "app/Packages/$package" && swift test -Xswiftc -strict-concurrency=complete)
+            (cd "app/Packages/$package" &&
+              swift build --build-tests -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors -Xcc -Werror &&
+              swift test --skip-build) || exit 1
             echo "::endgroup::"
           done
 
       - name: Validate the rule library
         working-directory: app/Packages/UnunuRules
-        run: swift run ununu-rules validate ../../../rules/rules.json
+        run: |
+          swift run -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors -Xcc -Werror \
+            ununu-rules validate ../../../rules/rules.json
 
       - name: Check the rule library against its JSON Schema
         run: |
@@ -63,9 +77,19 @@ jobs:
         working-directory: app
         run: xcodegen generate
 
-      - name: Build and test the app
+      - name: Build the app and its tests
         working-directory: app
         run: |
-          xcodebuild -project Ununu.xcodeproj -scheme Ununu -destination 'platform=macOS' \
-            CODE_SIGNING_ALLOWED=NO OTHER_SWIFT_FLAGS='$(inherited) -strict-concurrency=complete' \
-            test
+          # shellcheck disable=SC2016 # $(inherited) is for xcodebuild, not the shell
+          xcodebuild -project Ununu.xcodeproj -scheme Ununu -destination 'platform=macOS' -derivedDataPath build \
+            -configuration Debug CODE_SIGNING_ALLOWED=NO \
+            SWIFT_STRICT_CONCURRENCY=complete OTHER_SWIFT_FLAGS='$(inherited) -strict-concurrency=complete' \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES GCC_TREAT_WARNINGS_AS_ERRORS=YES \
+            build-for-testing
+
+      - name: Test the app
+        working-directory: app
+        run: |
+          xcodebuild -project Ununu.xcodeproj -scheme Ununu -destination 'platform=macOS' -derivedDataPath build \
+            -configuration Debug CODE_SIGNING_ALLOWED=NO \
+            test-without-building

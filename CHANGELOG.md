@@ -2,7 +2,7 @@
 
 All notable changes to Ununu are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Ununu uses [semantic versioning](https://semver.org/spec/v2.0.0.html). The rule library has its own version in `rules/rules.json`.
 
-## 1.0.0, unreleased
+## [1.0.0], unreleased
 
 The first version.
 
@@ -27,3 +27,5 @@ The first version.
 - Keyboard and VoiceOver support on every screen, Reduce Motion and Increase Contrast.
 - Runs on macOS 14 or later. Free software under GPL-3.0-or-later.
 - No network calls. Rule updates and app updates arrive with a later version.
+
+[1.0.0]: https://github.com/vissor-de/ununu/releases/tag/v1.0.0

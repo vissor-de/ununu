@@ -32,9 +32,7 @@ struct AboutTab: View {
                 .padding(.top, 16)
             HStack(spacing: 20) {
                 TextButton(title: "ununu.app", backdrop: .gradientWindow) { NSWorkspace.shared.open(Links.website) }
-                if !Links.sourceCode.isEmpty, let url = URL(string: Links.sourceCode) {
-                    TextButton(title: "Source code", backdrop: .gradientWindow) { NSWorkspace.shared.open(url) }
-                }
+                TextButton(title: "Source code", backdrop: .gradientWindow) { NSWorkspace.shared.open(Links.sourceCode) }
             }
             .padding(.top, 16)
             Spacer(minLength: 0)

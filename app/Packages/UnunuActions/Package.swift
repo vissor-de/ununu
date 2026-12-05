@@ -21,9 +21,12 @@ let package = Package(
         .package(path: "../UnunuFixtures"),
     ],
     targets: [
+        // removefile(3), visible to Swift with the macOS 26 SDK too (see its header).
+        .target(name: "CRemovefile"),
         .target(
             name: "UnunuActions",
             dependencies: [
+                "CRemovefile",
                 .product(name: "UnunuSafety", package: "UnunuSafety"),
                 .product(name: "UnunuRules", package: "UnunuRules"),
                 .product(name: "UnunuScan", package: "UnunuScan"),

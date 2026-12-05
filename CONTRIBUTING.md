@@ -2,7 +2,7 @@
 
 Thank you for helping. Ununu removes files from people's Macs, so every change is held to one standard: it must never remove or expose something it should not. This guide explains how to build and test, how the project is laid out, the safety principles a change must keep, and how to add a rule.
 
-To report a security problem, do not open an issue. See [SECURITY.md](SECURITY.md).
+Bugs and rule requests go to [Issues](https://github.com/vissor-de/ununu/issues); changes come as [pull requests](https://github.com/vissor-de/ununu/pulls). To report a security problem, do not open an issue. See [SECURITY.md](SECURITY.md).
 
 ## Building and testing
 
@@ -10,28 +10,46 @@ You need macOS 14 or later, Xcode 26 or later and [XcodeGen](https://github.com/
 
 ### The app
 
-```sh
-cd app
-xcodegen generate
-xcodebuild -project Ununu.xcodeproj -scheme Ununu -destination 'platform=macOS' \
-  CODE_SIGNING_ALLOWED=NO OTHER_SWIFT_FLAGS='$(inherited) -strict-concurrency=complete' test
-```
-
-Never edit `Ununu.xcodeproj` by hand: change `app/project.yml` and generate again. The project builds with Swift 6 and strict concurrency checking, and a change should add no warnings.
+Never edit `Ununu.xcodeproj` by hand: change `app/project.yml` and run `xcodegen generate` in `app` again. The project builds with Swift 6 and strict concurrency checking, and a change adds no warnings.
 
 To see onboarding again, run the app with the launch argument `-resetOnboarding YES` (Xcode: Product > Scheme > Edit Scheme > Run > Arguments). It clears `onboardingCompleted`, `scanWithoutFullDiskAccess` and `onboardingStep`.
 
 For a signed build on your own Mac, open the generated project, choose your team under Signing & Capabilities and build. The generated project is not committed, so your team never ends up in the repository. Release builds are signed and notarized by the maintainers.
 
-### The packages
+### Tests
 
-Each package has its own tests:
+CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs exactly these commands, in this order, from the repository root, on a `macos-26` runner with Xcode 26.6 (Swift 6.3). Every compiler warning is an error, and tests tagged `.system` are left out:
 
 ```sh
+export UNUNU_SKIP_SYSTEM_TESTS=1
+
 for package in UnunuScan UnunuRules UnunuSafety UnunuActions UnunuFixtures; do
-  (cd app/Packages/$package && swift test -Xswiftc -strict-concurrency=complete) || break
+  (cd app/Packages/$package &&
+    swift build --build-tests -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors -Xcc -Werror &&
+    swift test --skip-build) || break
 done
+
+(cd app/Packages/UnunuRules &&
+  swift run -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors -Xcc -Werror \
+    ununu-rules validate ../../../rules/rules.json)
+
+cd app
+xcodegen generate
+xcodebuild -project Ununu.xcodeproj -scheme Ununu -destination 'platform=macOS' -derivedDataPath build \
+  -configuration Debug CODE_SIGNING_ALLOWED=NO \
+  SWIFT_STRICT_CONCURRENCY=complete OTHER_SWIFT_FLAGS='$(inherited) -strict-concurrency=complete' \
+  SWIFT_TREAT_WARNINGS_AS_ERRORS=YES GCC_TREAT_WARNINGS_AS_ERRORS=YES \
+  build-for-testing
+xcodebuild -project Ununu.xcodeproj -scheme Ununu -destination 'platform=macOS' -derivedDataPath build \
+  -configuration Debug CODE_SIGNING_ALLOWED=NO \
+  test-without-building
 ```
+
+Between the rule check and the app, CI also checks `rules/rules.json` against `rules/schema.json` with Python's `jsonschema`.
+
+Tests that need this Mac's real state carry `.tags(.system), .unlessSystemSkipped`: they run real tools (`git`, `hdiutil`, `tail`, `/bin/sleep`, `/bin/echo`) or read the live process list, open files, volumes and snapshots. `swift test` cannot filter by tag, so `.unlessSystemSkipped` leaves a test out when `UNUNU_SKIP_SYSTEM_TESTS` is `1`; the tag lets an Xcode test plan leave the same tests out. A new system test gets both. The app tests have no system tests.
+
+Before a pull request, also run the system tests on your Mac: run the same commands without the variable (`unset UNUNU_SKIP_SYSTEM_TESTS`, or open a new shell). A system test that is skipped says why in the test output.
 
 ### Generated files
 
@@ -62,7 +80,7 @@ ununu/
 
 Names follow one convention. A `…Model` is pure data and logic with no I/O (`CleanableModel`, `MapModel`); `AppModel` is the one exception, the root object the window and menus share. A `…Controller` is a main-actor `@Observable` class that owns one area's state and its background work (`ScanController`, `MapController`, `HistoryController`, `LargeFilesController`). A `…Store` keeps something on disk or in UserDefaults (`SettingsStore`, `HistoryStore`), and a `…Monitor` polls one system reading (`FreeSpaceMonitor`). Each file is named after the main type it holds; an extension of a type in its own file is `Type+Topic.swift`.
 
-Tests never touch the real home folder, the network, or run a real cleanup command: they use UnunuFixtures and temporary folders. The app tests run AppModel and ScanController with a fake `ScanEngine`. Tests that need a real system tool (`hdiutil`, `git`, `/bin/sleep`) carry the `.system` tag, so a test plan can leave them out.
+Tests never touch the real home folder, the network, or run a real cleanup command: they use UnunuFixtures and temporary folders. The app tests run AppModel and ScanController with a fake `ScanEngine`. Tests that need a real system tool or this Mac's real state carry the `.system` tag (see Tests).
 
 The documents in `docs/` describe how each part works. Read [docs/03-rule-library.md](docs/03-rule-library.md) and [docs/04-safety-model.md](docs/04-safety-model.md) before changing rules or anything that removes files.
 
@@ -122,7 +140,7 @@ Rule updates are signed with Ed25519 (`ununu-rules keygen`, `sign` and `verify`)
 ## Pull request checklist
 
 - [ ] The change does one thing, and the description says why.
-- [ ] Package tests and app tests pass, with no new warnings under strict concurrency.
+- [ ] The commands in Tests pass with no warnings, and so do the `.system` tests on your Mac.
 - [ ] Safety behaviour changes come with tests.
 - [ ] For rules: `ununu-rules validate` passes, the source is an official page (or the pull request says why there is none), the safety level is justified, the rules version is bumped and RuleIcons has an entry.
 - [ ] Interface text is plain, precise English.

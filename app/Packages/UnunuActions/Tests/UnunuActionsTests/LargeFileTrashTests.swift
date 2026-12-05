@@ -163,7 +163,7 @@ private struct LargeTrashFixture {
     #expect(fx.history.load().isEmpty)
 }
 
-@Test(.tags(.system)) func largeFileTrackedByGitIsLeftAlone() async throws {
+@Test(.tags(.system), .unlessSystemSkipped) func largeFileTrackedByGitIsLeftAlone() async throws {
     let fx = try LargeTrashFixture()
     defer { fx.remove() }
     let file = try fx.file("Desktop/projects/assets/hero.mov")

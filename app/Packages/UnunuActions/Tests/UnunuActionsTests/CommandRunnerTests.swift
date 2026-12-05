@@ -25,7 +25,7 @@ private func isGone(_ pid: Int32) -> Bool {
     kill(pid, 0) == -1 && errno == ESRCH
 }
 
-@Test(.tags(.system)) func runnerRunsAllowedToolsAndRefusesTheRest() async throws {
+@Test(.tags(.system), .unlessSystemSkipped) func runnerRunsAllowedToolsAndRefusesTheRest() async throws {
     let echo = try await runner().run(tool: "echo", arguments: ["hello", "ununu"])
     #expect(echo.stdoutTail == "hello ununu\n")
     #expect(echo.exitCode == 0)
@@ -53,7 +53,7 @@ private func isGone(_ pid: Int32) -> Bool {
     }
 }
 
-@Test(.tags(.system)) func cancellingARunEndsTheChild() async throws {
+@Test(.tags(.system), .unlessSystemSkipped) func cancellingARunEndsTheChild() async throws {
     let pid = PidBox()
     let task = Task {
         try await runner().run(tool: "sleep", arguments: ["30"], onLaunch: { pid.set($0) })

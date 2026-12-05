@@ -292,14 +292,14 @@ private extension InUseState {
     #expect(state(python) == .inUse([.processRunning(name: "npm")]))
 }
 
-@Test(.tags(.system)) func liveProcessListReadsTheFirstArgument() {
+@Test(.tags(.system), .unlessSystemSkipped) func liveProcessListReadsTheFirstArgument() {
     // This test process runs with arguments, so argv1 is read; argv0 is still read.
     let me = SystemSnapshotter.processes().first { $0.pid == getpid() }
     #expect(me?.argv0 != nil)
     #expect(me?.argv1 == CommandLine.arguments.dropFirst().first)
 }
 
-@Test(.tags(.system)) func liveProcessListIsQuickAndIncludesThisProcess() {
+@Test(.tags(.system), .unlessSystemSkipped) func liveProcessListIsQuickAndIncludesThisProcess() {
     // The fastest of three reads, so other test processes busy at the same moment do not count against it.
     var processes: [RunningProcess] = []
     var elapsed = Double.infinity
@@ -329,7 +329,7 @@ func waitUntilListed(pid: Int32, name: String) async -> Bool {
     return false
 }
 
-@Test(.tags(.system)) func finalCheckCombinesGuardAndInUse() async throws {
+@Test(.tags(.system), .unlessSystemSkipped) func finalCheckCombinesGuardAndInUse() async throws {
     try await withFixture { fx in
         let safetyGuard = fx.safetyGuard()
 
@@ -376,7 +376,7 @@ func waitUntilListed(pid: Int32, name: String) async -> Bool {
     }
 }
 
-@Test(.tags(.system)) func inUseChecksChangeNothingOnDisk() async throws {
+@Test(.tags(.system), .unlessSystemSkipped) func inUseChecksChangeNothingOnDisk() async throws {
     try await withFixture { fx in
         let found = try await fx.results(nodeModules)
         let before = snapshot(fx.root)
